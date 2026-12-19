@@ -1,0 +1,2 @@
+# Preserve byte identity for the archived sources, data and SHA-256 records.
+* -text

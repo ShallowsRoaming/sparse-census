@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "Understanding Sparse Census for Stereo Matching through Joint Margin Statistics"
+type: software
+authors:
+  - family-names: Hu
+    given-names: Yujue
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Understanding Sparse Census for Stereo Matching through Joint Margin Statistics"
+  authors:
+    - family-names: Hu
+      given-names: Yujue
+  year: 2026
