@@ -1,0 +1,26 @@
+Let $X_S=M_S/(81K)$ be the normalized pairwise margin. Within stratum $g$, write $\bar m_g=\widehat m_g/(81K)$ and $\bar v_g=\widehat v_g/(81K)^2$, and let $\pi_g$ be the original Rule M weight. The pairwise alternatives are
+\begin{align}
+ J_{\mathrm{MHUB}}(S)&=\sum_g\frac{\pi_g}{2}\left(\gamma-\bar m_g+\sqrt{(\gamma-\bar m_g)^2+\bar v_g}\right),\\
+ J_{\mathrm{EPH}}(S)&=\sum_g\frac{\pi_g}{N_g}\sum_{j=1}^{N_g}(\gamma-X_{S,gj})_+.
+\end{align}
+The moment bound follows from $(\gamma-X)_+=(\gamma-X+|\gamma-X|)/2$ and $\mathbb E|\gamma-X|\leq\sqrt{\mathbb E(\gamma-X)^2}$. With population-normalized empirical moments, the same inequality holds exactly on the empirical observations. Each stored cross-objective evaluation verifies $R_{\mathrm{pair}}\leq J_{\mathrm{EPH}}/\gamma\leq J_{\mathrm{MHUB}}/\gamma$, and verifies the Cantelli bound on the same weighted empirical pairwise event.
+
+Following the relative-performance construction of Dolan and Mor\'e~\cite{dolan2002}, define $r_{d,K,m}=e_{d,m}(K)/\min_j e_{d,j}(K)$. A profile reports the fraction of the 21 dataset--budget settings with $r_{d,K,m}\leq\tau$. Each dataset and measured budget receives equal weight. Figure~\ref{fig:profile} shows how near-best coverage changes with the permitted excess.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.76\linewidth]{figures/error_performance_profiles.pdf}
+\caption{Relative-error performance profiles, focused on 0--6\% allowed excess over the best objective in each setting. Higher curves cover more settings at that tolerance. }\label{fig:profile}
+\end{figure}
+
+The four alternative selectors each attain lower values than C0 in their own training-objective column on all 18 splits. Table~\ref{tab:gap} compares C0 and WTA01 on matched training and held-out anchor supports. Within each split both sets use the same geometric eligibility and equal eligible-anchor weights, followed by equal averaging across splits. This diagnostic uses its own anchor support, while the main comparison evaluates full disparity maps. WTA01 has lower training-anchor error and a larger training--held-out gap on all three datasets. The negative M2 C0 gap reflects transfer to an evaluation set with a lower anchor error than its M1 training set.
+\begin{table}[!htbp]\centering
+\caption{Matched-anchor diagnostic at $K=64$; percentages and percentage-point gaps. Dataset entries average the within-split quantities.}\label{tab:gap}
+\begin{tabular}{llrrr}\toprule
+Dataset & Objective & Training & Held out & Gap\\\midrule
+M1 & C0 & 22.779 & 23.044 & +0.265\\
+M1 & WTA01 & 22.279 & 23.520 & +1.241\\
+M2 & C0 & 22.797 & 21.800 & -0.996\\
+M2 & WTA01 & 22.197 & 22.331 & +0.134\\
+KITTI & C0 & 14.098 & 14.104 & +0.006\\
+KITTI & WTA01 & 13.640 & 14.121 & +0.481\\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,171 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{zabih1994}
+R.~Zabih, J.~Woodfill, Non-parametric local transforms for computing visual
+  correspondence, in: Computer Vision---ECCV '94, 1994, pp. 151--158.
+\newblock \href {https://doi.org/10.1007/BFB0028345}
+  {\path{doi:10.1007/BFB0028345}}.
+
+\bibitem{hirschmuller2009}
+H.~Hirschm{\"u}ller, D.~Scharstein, Evaluation of stereo matching costs on
+  images with radiometric differences, IEEE Transactions on Pattern Analysis
+  and Machine Intelligence 31~(9) (2009) 1582--1599.
+\newblock \href {https://doi.org/10.1109/TPAMI.2008.221}
+  {\path{doi:10.1109/TPAMI.2008.221}}.
+
+\bibitem{tippetts2016}
+B.~Tippetts, D.-J. Lee, K.~Lillywhite, J.~Archibald, Review of stereo vision
+  algorithms and their suitability for resource-limited systems, Journal of
+  Real-Time Image Processing 11 (2016) 5--25.
+\newblock \href {https://doi.org/10.1007/s11554-012-0313-2}
+  {\path{doi:10.1007/s11554-012-0313-2}}.
+
+\bibitem{humenberger2010}
+M.~Humenberger, C.~Zinner, M.~Weber, W.~Kubinger, M.~Vincze, A fast stereo
+  matching algorithm suitable for embedded real-time systems, Computer Vision
+  and Image Understanding 114~(11) (2010) 1180--1202.
+\newblock \href {https://doi.org/10.1016/j.cviu.2010.03.012}
+  {\path{doi:10.1016/j.cviu.2010.03.012}}.
+
+\bibitem{chang2010}
+Y.-C. Chang, T.-H. Tsai, B.-H. Hsu, Y.-C. Chen, T.-S. Chang, Algorithm and
+  architecture of disparity estimation with mini-census adaptive support
+  weight, IEEE Transactions on Circuits and Systems for Video Technology 20~(6)
+  (2010) 792--805.
+\newblock \href {https://doi.org/10.1109/TCSVT.2010.2045814}
+  {\path{doi:10.1109/TCSVT.2010.2045814}}.
+
+\bibitem{fife2013}
+W.~S. Fife, J.~K. Archibald, Improved census transforms for resource-optimized
+  stereo vision, IEEE Transactions on Circuits and Systems for Video Technology
+  23~(1) (2013) 60--73.
+\newblock \href {https://doi.org/10.1109/TCSVT.2012.2203197}
+  {\path{doi:10.1109/TCSVT.2012.2203197}}.
+
+\bibitem{ahlberg2021}
+C.~Ahlberg, M.~Le{\'o}n, F.~Ekstrand, M.~Ekstr{\"o}m, The genetic algorithm
+  census transform: Evaluation of census windows of different size and level of
+  sparseness through hardware in-the-loop training, Journal of Real-Time Image
+  Processing 18 (2021) 539--559.
+\newblock \href {https://doi.org/10.1007/s11554-020-00993-w}
+  {\path{doi:10.1007/s11554-020-00993-w}}.
+
+\bibitem{huang2022}
+C.-H. Huang, J.-F. Yang, Improved quadruple sparse census transform and
+  adaptive multi-shape aggregation algorithms for precise stereo matching, IET
+  Computer Vision 16~(2) (2022) 159--179.
+\newblock \href {https://doi.org/10.1049/cvi2.12076}
+  {\path{doi:10.1049/cvi2.12076}}.
+
+\bibitem{zinner2008}
+C.~Zinner, M.~Humenberger, K.~Ambrosch, W.~Kubinger, An optimized
+  software-based implementation of a census-based stereo matching algorithm,
+  in: International Symposium on Visual Computing, 2008, pp. 216--227.
+\newblock \href {https://doi.org/10.1007/978-3-540-89639-5_21}
+  {\path{doi:10.1007/978-3-540-89639-5_21}}.
+
+\bibitem{spangenberg2013}
+R.~Spangenberg, T.~Langner, R.~Rojas, Weighted semi-global matching and
+  center-symmetric {Census} transform for robust driver assistance, in:
+  Computer Analysis of Images and Patterns, Vol. 8048 of Lecture Notes in
+  Computer Science, Springer, 2013, pp. 34--41.
+\newblock \href {https://doi.org/10.1007/978-3-642-40246-3_5}
+  {\path{doi:10.1007/978-3-642-40246-3_5}}.
+
+\bibitem{lee2016}
+J.~Lee, D.~Jun, C.~Eem, H.~Hong, Improved census transform for noise robust
+  stereo matching, Optical Engineering 55~(6) (2016) 063107.
+\newblock \href {https://doi.org/10.1117/1.OE.55.6.063107}
+  {\path{doi:10.1117/1.OE.55.6.063107}}.
+
+\bibitem{ahlberg2019}
+C.~Ahlberg, M.~Le{\'o}n~Ortiz, F.~Ekstrand, M.~Ekstr{\"o}m, Unbounded sparse
+  census transform using genetic algorithm, in: IEEE Winter Conference on
+  Applications of Computer Vision, 2019, pp. 1616--1625.
+\newblock \href {https://doi.org/10.1109/WACV.2019.00177}
+  {\path{doi:10.1109/WACV.2019.00177}}.
+
+\bibitem{brief2010}
+M.~Calonder, V.~Lepetit, C.~Strecha, P.~Fua, {BRIEF}: Binary robust independent
+  elementary features, in: Computer Vision---ECCV 2010, 2010, pp. 778--792.
+\newblock \href {https://doi.org/10.1007/978-3-642-15561-1_56}
+  {\path{doi:10.1007/978-3-642-15561-1_56}}.
+
+\bibitem{orb2011}
+E.~Rublee, V.~Rabaud, K.~Konolige, G.~Bradski, {ORB}: An efficient alternative
+  to {SIFT} or {SURF}, in: IEEE International Conference on Computer Vision,
+  2011, pp. 2564--2571.
+\newblock \href {https://doi.org/10.1109/ICCV.2011.6126544}
+  {\path{doi:10.1109/ICCV.2011.6126544}}.
+
+\bibitem{alahi2012}
+A.~Alahi, R.~Ortiz, P.~Vandergheynst, {FREAK}: Fast retina keypoint, in: IEEE
+  Conference on Computer Vision and Pattern Recognition, 2012, pp. 510--517.
+\newblock \href {https://doi.org/10.1109/CVPR.2012.6247715}
+  {\path{doi:10.1109/CVPR.2012.6247715}}.
+
+\bibitem{binboost2013}
+T.~Trzcinski, M.~Christoudias, P.~Fua, V.~Lepetit, Boosting binary keypoint
+  descriptors, in: IEEE Conference on Computer Vision and Pattern Recognition,
+  2013, pp. 2874--2881.
+\newblock \href {https://doi.org/10.1109/CVPR.2013.370}
+  {\path{doi:10.1109/CVPR.2013.370}}.
+
+\bibitem{suarez2020}
+I.~Su{\'a}rez, G.~Sfeir, J.~M. Buenaposada, L.~Baumela, {BEBLID}: Boosted
+  efficient binary local image descriptor, Pattern Recognition Letters 133
+  (2020) 366--372.
+\newblock \href {https://doi.org/10.1016/j.patrec.2020.04.005}
+  {\path{doi:10.1016/j.patrec.2020.04.005}}.
+
+\bibitem{bertsimas2005}
+D.~Bertsimas, I.~Popescu, Optimal inequalities in probability theory: A convex
+  optimization approach, SIAM Journal on Optimization 15~(3) (2005) 780--804.
+\newblock \href {https://doi.org/10.1137/S1052623401399903}
+  {\path{doi:10.1137/S1052623401399903}}.
+
+\bibitem{scharstein2014}
+D.~Scharstein, H.~Hirschm{\"u}ller, Y.~Kitajima, G.~Krathwohl,
+  N.~Ne\v{s}i\'{c}, X.~Wang, P.~Westling, High-resolution stereo datasets with
+  subpixel-accurate ground truth, in: Pattern Recognition (GCPR), 2014, pp.
+  31--42.
+
+\bibitem{middleburyv3}
+D.~Scharstein, H.~Hirschm{\"u}ller,
+  \href{https://vision.middlebury.edu/stereo/submit3/}{Middlebury stereo
+  evaluation, version 3: Datasets and evaluation}, accessed 2026-10-27 (2014).
+\newline\urlprefix\url{https://vision.middlebury.edu/stereo/submit3/}
+
+\bibitem{middlebury2014web}
+{Middlebury Stereo Vision},
+  \href{https://vision.middlebury.edu/stereo/data/scenes2014/}{2014 stereo
+  datasets with ground truth}, accessed 2026-10-27 (2014).
+\newline\urlprefix\url{https://vision.middlebury.edu/stereo/data/scenes2014/}
+
+\bibitem{menze2015}
+M.~Menze, A.~Geiger, Object scene flow for autonomous vehicles, in: IEEE
+  Conference on Computer Vision and Pattern Recognition, 2015, pp. 3061--3070.
+\newblock \href {https://doi.org/10.1109/CVPR.2015.7298925}
+  {\path{doi:10.1109/CVPR.2015.7298925}}.
+
+\bibitem{hirschmuller2008}
+H.~Hirschm{\"u}ller, Stereo processing by semiglobal matching and mutual
+  information, IEEE Transactions on Pattern Analysis and Machine Intelligence
+  30~(2) (2008) 328--341.
+\newblock \href {https://doi.org/10.1109/TPAMI.2007.1166}
+  {\path{doi:10.1109/TPAMI.2007.1166}}.
+
+\bibitem{kolmogorov2006}
+V.~Kolmogorov, \href{https://pub.ista.ac.at/~vnk/papers/TRW-S.html}{Convergent
+  tree-reweighted message passing for energy minimization}, IEEE Transactions
+  on Pattern Analysis and Machine Intelligence 28~(10) (2006) 1568--1583.
+\newblock \href {https://doi.org/10.1109/TPAMI.2006.200}
+  {\path{doi:10.1109/TPAMI.2006.200}}.
+\newline\urlprefix\url{https://pub.ista.ac.at/~vnk/papers/TRW-S.html}
+
+\end{thebibliography}

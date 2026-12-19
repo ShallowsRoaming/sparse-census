@@ -1,0 +1,16 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{ahlberg2021}
+C.~Ahlberg, M.~Le{\'o}n, F.~Ekstrand, M.~Ekstr{\"o}m, The genetic algorithm
+  census transform: Evaluation of census windows of different size and level of
+  sparseness through hardware in-the-loop training, Journal of Real-Time Image
+  Processing 18 (2021) 539--559.
+\newblock \href {https://doi.org/10.1007/s11554-020-00993-w}
+  {\path{doi:10.1007/s11554-020-00993-w}}.
+
+\end{thebibliography}

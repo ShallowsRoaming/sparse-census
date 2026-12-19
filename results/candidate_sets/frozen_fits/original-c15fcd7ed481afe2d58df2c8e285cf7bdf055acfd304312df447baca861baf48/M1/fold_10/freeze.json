@@ -1,0 +1,192 @@
+{
+  "F": 0.17466942167080168,
+  "L": 0.1339623767497066,
+  "anchor_hashes": {
+    "Adirondack": "88dd70e816b72f2171711a5fd89a6d9df2678bb70875e0d1f82869d41c204dde",
+    "ArtL": "fe0b56f4fa0dfd5733ba9f56a8350ff1c133d2cc9b023e7573619bf59b2005e5",
+    "Jadeplant": "8f2899e5e7f298fac90066735d1b5d071e1c762ac7e78c8d94fe81f2a7659e37",
+    "Motorcycle": "b1a4305a62ff7827c69811f803d05d415439bc9996744aaab2750791e625cd05",
+    "MotorcycleE": "6a0924d87cdc4273c430093cb0cb55f3a29be71c058a858e2d5ccac8f80e2fa2",
+    "Piano": "9498429f4c512ded3c3cf03a7b955d28ad505ca8a6d2f812075342a8f18c449f",
+    "PianoL": "64cff33edc7d721b3645587bfd3ba990fa5b017256438d57330402dac2302549",
+    "Pipes": "d5658a114dae4991d5d00508736aaf83c44e907c7df4de70b2712619ab3a813e",
+    "Playroom": "2c9b908241a07cfec0656492af303bc4cbbe9c02284a95bc01dc30bfd475cd3c",
+    "Playtable": "e3f107e845e67f3508526d3204c5d589fecd6813c6f8a01a9de4d247f1bbf848",
+    "PlaytableP": "cabaa09024d273d873c3d24107918496cd9922c0beba38655f00b3000a4e9399",
+    "Recycle": "8f4414041ad6a397f87546427de9376e298d97480aac5b249e76f7069c6ce88d",
+    "Teddy": "bd4683fa61e1ead0ea9c81b00483ca44701546cb24119ba58a39f733667ec610",
+    "Vintage": "f9ddf13e2caeecc316ba0969ae29183b51eb0cbd81fb5dc8a49b2076debad879"
+  },
+  "artifacts": {
+    "mining.json": "d5720430a067678c84e8dd46c83759e59d70db545024cf4dc4907274a4aac9e4",
+    "paths.json": "788dc6e96eaba46d0865bc8573363461882b9141d552d8b395c52a7d1678ffc6",
+    "training_moments.npz": "618ca03ab6eee2a8525f2c802355fc7bdff2de0323400c647cd462b6657f2a36"
+  },
+  "candidate_sha256": "c15fcd7ed481afe2d58df2c8e285cf7bdf055acfd304312df447baca861baf48",
+  "coverage": [
+    {
+      "local_valid": 499,
+      "sampled": 512,
+      "scene": "Adirondack"
+    },
+    {
+      "local_valid": 443,
+      "sampled": 512,
+      "scene": "ArtL"
+    },
+    {
+      "local_valid": 469,
+      "sampled": 512,
+      "scene": "Jadeplant"
+    },
+    {
+      "local_valid": 485,
+      "sampled": 512,
+      "scene": "Motorcycle"
+    },
+    {
+      "local_valid": 482,
+      "sampled": 512,
+      "scene": "MotorcycleE"
+    },
+    {
+      "local_valid": 463,
+      "sampled": 512,
+      "scene": "Piano"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "PianoL"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Pipes"
+    },
+    {
+      "local_valid": 439,
+      "sampled": 512,
+      "scene": "Playroom"
+    },
+    {
+      "local_valid": 464,
+      "sampled": 512,
+      "scene": "Playtable"
+    },
+    {
+      "local_valid": 474,
+      "sampled": 512,
+      "scene": "PlaytableP"
+    },
+    {
+      "local_valid": 493,
+      "sampled": 512,
+      "scene": "Recycle"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Teddy"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "Vintage"
+    }
+  ],
+  "evaluation_scenes": [
+    "Shelves"
+  ],
+  "far_n": [
+    6557,
+    6530,
+    6354
+  ],
+  "fit_scenes": [
+    "Adirondack",
+    "ArtL",
+    "Jadeplant",
+    "Motorcycle",
+    "MotorcycleE",
+    "Piano",
+    "PianoL",
+    "Pipes",
+    "Playroom",
+    "Playtable",
+    "PlaytableP",
+    "Recycle",
+    "Teddy",
+    "Vintage"
+  ],
+  "identity": "c984cc233b2668569de60a20a972cb0812d6370be63352d5252ec1a49d67a480",
+  "lambda": 0.5659475872697215,
+  "local_n": 6557,
+  "local_reference": [
+    77,
+    104,
+    123,
+    93,
+    13,
+    20,
+    70,
+    113,
+    33,
+    116,
+    40,
+    0,
+    85,
+    56,
+    39,
+    83,
+    41,
+    59,
+    95,
+    114,
+    76,
+    100,
+    90,
+    63,
+    74,
+    109,
+    55,
+    67,
+    35,
+    107,
+    32,
+    80,
+    34,
+    81,
+    71,
+    15,
+    125,
+    73,
+    52,
+    130,
+    105,
+    122,
+    57,
+    98,
+    44,
+    45,
+    135,
+    79,
+    89,
+    101,
+    31,
+    38,
+    2,
+    3,
+    126,
+    97,
+    1,
+    96,
+    94,
+    103,
+    132,
+    87,
+    60,
+    62
+  ],
+  "record_sha256": "fc0c68c231ab64e04d162c67663ef62ebac654d0d978957cb1b65f5936d5114f"
+}

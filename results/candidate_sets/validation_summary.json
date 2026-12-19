@@ -1,0 +1,48 @@
+{
+  "Full136": {
+    "positive_pairs": 150,
+    "total_pairs": 175,
+    "all_positive_by_candidate_set": {
+      "original": false,
+      "sample1": false,
+      "sample2": false,
+      "sample3": false,
+      "sample4": false
+    }
+  },
+  "Diagonal covariance": {
+    "positive_pairs": 175,
+    "total_pairs": 175,
+    "all_positive_by_candidate_set": {
+      "original": true,
+      "sample1": true,
+      "sample2": true,
+      "sample3": true,
+      "sample4": true
+    }
+  },
+  "Random": {
+    "positive_pairs": 175,
+    "total_pairs": 175,
+    "all_positive_by_candidate_set": {
+      "original": true,
+      "sample1": true,
+      "sample2": true,
+      "sample3": true,
+      "sample4": true
+    }
+  },
+  "validation": {
+    "per_scene_rows": 201780,
+    "candidate_sets": {
+      "original": "c15fcd7ed481afe2d58df2c8e285cf7bdf055acfd304312df447baca861baf48",
+      "sample1": "27c6c2d39e0efdc026c6f0206028b4062a62eded2a7bde23cd2ee6b16665eb27",
+      "sample2": "ebcfc84a51176f5d3526dfb088dc7dc41d8c0868134c29ddfe278ce3f226ff96",
+      "sample3": "273e98924501a0391fa9354b4cec9e1304e96ea8dc5e30d161e694803d4cd558",
+      "sample4": "42cf46c298363e3a416c57e2a809445e5a5b71a265af7a9e2dc5d8fa7684ee4f"
+    },
+    "all_candidate_hashes_unique": true,
+    "evaluation_support_constant_per_scene_across_sets": true,
+    "fold_assignment_constant_per_scene_across_sets": true
+  }
+}

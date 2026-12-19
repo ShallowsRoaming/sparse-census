@@ -1,0 +1,13 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Changes in matching outcomes from WTA to spatial estimation. Net error reductions are in percentage points. Among pixels classified as inliers only with Proposed under WTA (Bad3 or D1-all), Shared denotes inliers with both selectors after spatial estimation, and Reversed denotes inliers only with Diagonal covariance.}\label{tab:errortransfer}
+\begin{tabular}{llrrrr}\toprule
+Dataset & Estimator & \shortstack[r]{Proposed\\reduction} & \shortstack[r]{Diagonal covariance\\reduction} & Shared (\%) & Reversed (\%)\\\midrule
+M1 & SGM & 6.021 & 6.734 & 79.6 & 0.7\\
+M1 & TRW-S & 5.786 & 6.477 & 77.1 & 1.4\\
+M2 & SGM & 6.272 & 6.803 & 83.8 & 0.6\\
+M2 & TRW-S & 6.855 & 7.651 & 81.7 & 1.3\\
+KITTI & SGM & 7.497 & 9.131 & 90.9 & 0.4\\
+KITTI & TRW-S & 8.584 & 10.448 & 91.5 & 0.8\\
+\bottomrule\end{tabular}
+\end{table}

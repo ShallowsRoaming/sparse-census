@@ -1,0 +1,26 @@
+{
+  "url": "https://download.microsoft.com/download/6/e/d/6ed0e6cf-c06e-4d4e-9f70-c5932795cc12/TRW_S-v1.3.zip",
+  "sha256": "3cd61f49eb1db14a2592de1a00dba0a7ad320d484dff584f0807ba33530f5eae",
+  "source": "Microsoft official distribution, TRW-S v1.3",
+  "files": {
+    "TRW_S-v1.3/CHANGES.TXT": "b9413dd520b06543547d8c378f87b315ed0bfbe05d79ac02cbd4c5de49ca219c",
+    "TRW_S-v1.3/example.cpp": "a4398998c55243d2807915f6acfcaf8c4422746580c9ddf701265a318afdd4b9",
+    "TRW_S-v1.3/instances.h": "60bf2157ea1c77bc3067d0fd08a0afc7ae9f001ec30ff8da4fa371b018c0d2c8",
+    "TRW_S-v1.3/instances.inc": "bf26655d73b1df5b96585fd2ed0f13662aa549276fc00ff14fa9f52097114f67",
+    "TRW_S-v1.3/LICENSE.TXT": "8c6edfb09997d8d65dca9cba1e197f3475fd4cdf760013e6004217302c9719f7",
+    "TRW_S-v1.3/minimize.cpp": "14da94ba731bf057d1c0250ca9c01ebb6499fa28b9b6071e4e54044f9ec19768",
+    "TRW_S-v1.3/MRFEnergy.cpp": "2e8725cd6f767e67dd77f1dd916ac2f2c3508ee29002a0c3895288ff925dda58",
+    "TRW_S-v1.3/MRFEnergy.h": "c11841c483b8af18e0830d3d793bf5c12e32fa625e61c89c8cca9c1b965ddf16",
+    "TRW_S-v1.3/ordering.cpp": "6b94515d4efe98f269117f7c59b50063e8fcdd6c3789376f0d150a48e8c05fc5",
+    "TRW_S-v1.3/README.TXT": "fa00f1919e62f02bc464ea5b6a65c4e27bb30cf0654e56b9f98a4d764c3866a5",
+    "TRW_S-v1.3/treeProbabilities.cpp": "ecb9a7f2e6218333d418f7bd1b798879328a582be02c0aa2e8d1445512ff013c",
+    "TRW_S-v1.3/typeBinary.h": "ff86635e5078a67aa178556ed0378471ac347c5b25631fc7faef4f7b6d4a6bb1",
+    "TRW_S-v1.3/typeBinaryFast.h": "8caeb2b0b8116e0da52301b72560bf33e35dcbc24ff0864a922c919ddbfdf6fb",
+    "TRW_S-v1.3/typeGeneral.h": "e71c757beb888b31442988ab531f74c7c7d49065a43693a5eda73e92a2e04fc0",
+    "TRW_S-v1.3/typePotts.h": "fc8856e625d7cff283f979e4b9fcf96931a4984dd2048b561010407162dc7a69",
+    "TRW_S-v1.3/typeTruncatedLinear.h": "caced3601e22bc8707d940fffe1964c775a796bdd0e49487d6d75a0b576c7c03",
+    "TRW_S-v1.3/typeTruncatedLinear2D.h": "e0d0854597914dc233ed63b33138b6542f9e7b88eb415e509f328796fcdb9ada",
+    "TRW_S-v1.3/typeTruncatedQuadratic.h": "23645ce30e08ae5b4ae7cb77a2c50f94f55c8259c7d2dba229e121f5127698b0",
+    "TRW_S-v1.3/typeTruncatedQuadratic2D.h": "d04d8638b611185d44bd89872eeacc1329356e8853588c72a5f8c9ee66f9960c"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "splits": [
+    {
+      "dataset": "M1",
+      "fold": "1",
+      "scenes": [
+        "ArtL",
+        "Playroom"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "2",
+      "scenes": [
+        "Adirondack",
+        "Playroom"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "3",
+      "scenes": [
+        "Adirondack",
+        "Playroom"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "4",
+      "scenes": [
+        "Adirondack",
+        "Playtable"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "5",
+      "scenes": [
+        "Adirondack",
+        "Playtable"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "6",
+      "scenes": [
+        "Adirondack",
+        "Playroom"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "7",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "8",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "9",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "10",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "11",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M1",
+      "fold": "12",
+      "scenes": [
+        "Adirondack",
+        "Pipes"
+      ]
+    },
+    {
+      "dataset": "M2",
+      "fold": "M1_all",
+      "scenes": [
+        "Adirondack",
+        "Playroom"
+      ]
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "0",
+      "scenes": [
+        "000000_10",
+        "000101_10"
+      ]
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "1",
+      "scenes": [
+        "000001_10",
+        "000100_10"
+      ]
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "2",
+      "scenes": [
+        "000000_10",
+        "000100_10"
+      ]
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "3",
+      "scenes": [
+        "000000_10",
+        "000100_10"
+      ]
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "4",
+      "scenes": [
+        "000000_10",
+        "000100_10"
+      ]
+    }
+  ],
+  "aggregation_checks": "PASS"
+}

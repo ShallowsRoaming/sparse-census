@@ -1,0 +1,211 @@
+{
+  "F": 0.18109169009184609,
+  "L": 0.14015389105904127,
+  "anchor_hashes": {
+    "Adirondack": "88dd70e816b72f2171711a5fd89a6d9df2678bb70875e0d1f82869d41c204dde",
+    "ArtL": "fe0b56f4fa0dfd5733ba9f56a8350ff1c133d2cc9b023e7573619bf59b2005e5",
+    "Jadeplant": "8f2899e5e7f298fac90066735d1b5d071e1c762ac7e78c8d94fe81f2a7659e37",
+    "Motorcycle": "b1a4305a62ff7827c69811f803d05d415439bc9996744aaab2750791e625cd05",
+    "MotorcycleE": "6a0924d87cdc4273c430093cb0cb55f3a29be71c058a858e2d5ccac8f80e2fa2",
+    "Piano": "9498429f4c512ded3c3cf03a7b955d28ad505ca8a6d2f812075342a8f18c449f",
+    "PianoL": "64cff33edc7d721b3645587bfd3ba990fa5b017256438d57330402dac2302549",
+    "Pipes": "d5658a114dae4991d5d00508736aaf83c44e907c7df4de70b2712619ab3a813e",
+    "Playroom": "2c9b908241a07cfec0656492af303bc4cbbe9c02284a95bc01dc30bfd475cd3c",
+    "Playtable": "e3f107e845e67f3508526d3204c5d589fecd6813c6f8a01a9de4d247f1bbf848",
+    "PlaytableP": "cabaa09024d273d873c3d24107918496cd9922c0beba38655f00b3000a4e9399",
+    "Recycle": "8f4414041ad6a397f87546427de9376e298d97480aac5b249e76f7069c6ce88d",
+    "Shelves": "a28176b973f42596fccdae4db0a69eb6328033ec0deb5bb26dd820839ddf2bdd",
+    "Teddy": "bd4683fa61e1ead0ea9c81b00483ca44701546cb24119ba58a39f733667ec610",
+    "Vintage": "f9ddf13e2caeecc316ba0969ae29183b51eb0cbd81fb5dc8a49b2076debad879"
+  },
+  "artifacts": {
+    "mining.json": "ea4571f25dfcd0a5a8216bdbeffefe721633d9c2bb0483510fdee3445941cbf6",
+    "paths.json": "0ee2fa367d9f14e1f71a8391990e24e9535bef1afdc1780bff9a79c3e6a8c8c6",
+    "training_moments.npz": "6603bdb82bb7ca74811c8f305061a255f0b5e8ed5096edb0fb0a392dff2432b9"
+  },
+  "candidate_sha256": "c15fcd7ed481afe2d58df2c8e285cf7bdf055acfd304312df447baca861baf48",
+  "coverage": [
+    {
+      "local_valid": 499,
+      "sampled": 512,
+      "scene": "Adirondack"
+    },
+    {
+      "local_valid": 443,
+      "sampled": 512,
+      "scene": "ArtL"
+    },
+    {
+      "local_valid": 469,
+      "sampled": 512,
+      "scene": "Jadeplant"
+    },
+    {
+      "local_valid": 485,
+      "sampled": 512,
+      "scene": "Motorcycle"
+    },
+    {
+      "local_valid": 482,
+      "sampled": 512,
+      "scene": "MotorcycleE"
+    },
+    {
+      "local_valid": 463,
+      "sampled": 512,
+      "scene": "Piano"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "PianoL"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Pipes"
+    },
+    {
+      "local_valid": 439,
+      "sampled": 512,
+      "scene": "Playroom"
+    },
+    {
+      "local_valid": 464,
+      "sampled": 512,
+      "scene": "Playtable"
+    },
+    {
+      "local_valid": 474,
+      "sampled": 512,
+      "scene": "PlaytableP"
+    },
+    {
+      "local_valid": 493,
+      "sampled": 512,
+      "scene": "Recycle"
+    },
+    {
+      "local_valid": 444,
+      "sampled": 512,
+      "scene": "Shelves"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Teddy"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "Vintage"
+    }
+  ],
+  "evaluation_scenes": [
+    "Backpack",
+    "Bicycle1",
+    "Cable",
+    "Classroom1",
+    "Couch",
+    "Flowers",
+    "Mask",
+    "Shopvac",
+    "Sticks",
+    "Storage",
+    "Sword1",
+    "Sword2",
+    "Umbrella"
+  ],
+  "far_n": [
+    7001,
+    6973,
+    6781
+  ],
+  "fit_scenes": [
+    "Adirondack",
+    "ArtL",
+    "Jadeplant",
+    "Motorcycle",
+    "MotorcycleE",
+    "Piano",
+    "PianoL",
+    "Pipes",
+    "Playroom",
+    "Playtable",
+    "PlaytableP",
+    "Recycle",
+    "Shelves",
+    "Teddy",
+    "Vintage"
+  ],
+  "identity": "026acab4c7398122eb21d54c632702c1bf6f24ddeceba0d506b212f0eac46811",
+  "lambda": 0.5637172951704766,
+  "local_n": 7001,
+  "local_reference": [
+    77,
+    104,
+    123,
+    93,
+    13,
+    20,
+    70,
+    113,
+    33,
+    114,
+    83,
+    56,
+    0,
+    74,
+    63,
+    41,
+    39,
+    40,
+    59,
+    90,
+    100,
+    107,
+    76,
+    32,
+    85,
+    95,
+    109,
+    55,
+    35,
+    67,
+    116,
+    81,
+    34,
+    15,
+    73,
+    80,
+    125,
+    52,
+    31,
+    130,
+    44,
+    79,
+    71,
+    45,
+    122,
+    57,
+    101,
+    135,
+    98,
+    38,
+    105,
+    89,
+    2,
+    3,
+    132,
+    97,
+    1,
+    87,
+    96,
+    66,
+    126,
+    37,
+    42,
+    62
+  ],
+  "record_sha256": "0bfee16b303f3e07c47af5aedf8b8c0888b2325cc0a090afeed44b6f846e5a6c"
+}

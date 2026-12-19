@@ -1,0 +1,144 @@
+\relax 
+\emailauthor{huyujue42@gmail.com}{Hu Yujue\corref {cor1}}
+\Newlabel{cor1}{1}
+\citation{zabih1994}
+\citation{hirschmuller2009}
+\citation{tippetts2016}
+\Newlabel{xjtu}{a}
+\citation{humenberger2010,chang2010}
+\citation{fife2013}
+\citation{ahlberg2021,huang2022}
+\citation{fife2013,huang2022}
+\citation{fife2013}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}}
+\citation{zinner2008}
+\citation{humenberger2010}
+\citation{chang2010}
+\citation{fife2013}
+\citation{spangenberg2013}
+\citation{lee2016}
+\citation{ahlberg2019}
+\citation{ahlberg2021}
+\citation{huang2022}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{3}{}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Census transform and comparison selection}{3}{}\protected@file@percent }
+\citation{brief2010}
+\citation{orb2011}
+\citation{alahi2012}
+\citation{binboost2013}
+\citation{suarez2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Statistical dependence in binary descriptor selection}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Joint statistical analysis of Census comparisons}{4}{}\protected@file@percent }
+\newlabel{sec:margin}{{3}{4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Census matching cost}{4}{}\protected@file@percent }
+\citation{spangenberg2013}
+\citation{fife2013}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Census comparison patterns on a $7\times 7$ support. Panels (a)--(d) illustrate conventional, sparse, center-symmetric and generalized comparisons. Panel (e) shows the first 16 selected comparisons of the M2 descriptor sequence described in Section\nobreakspace  {}5.1\hbox {}.\relax }}{5}{}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:comparison_patterns}{{1}{5}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Joint statistical modeling of disparity discrimination}{6}{}\protected@file@percent }
+\newlabel{eq:comparison_margin}{{6}{6}}
+\newlabel{eq:margin_variance}{{12}{6}}
+\citation{bertsimas2005}
+\newlabel{eq:cantelli_bound}{{14}{7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Statistical analysis of sparse Census}{7}{}\protected@file@percent }
+\newlabel{sec:harmful}{{3.3}{7}}
+\newlabel{eq:subsetcondition}{{21}{8}}
+\newlabel{eq:harmful}{{23}{8}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Covariance-aware Census comparison selection}{8}{}\protected@file@percent }
+\newlabel{sec:selection}{{4}{8}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Comparison selection criterion}{8}{}\protected@file@percent }
+\newlabel{eq:localcriterion}{{26}{9}}
+\newlabel{eq:jointcriterion}{{29}{10}}
+\newlabel{eq:mixingweight}{{30}{10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Comparison selection procedure}{10}{}\protected@file@percent }
+\newlabel{sec:search}{{4.2}{10}}
+\citation{scharstein2014,middleburyv3,middlebury2014web,menze2015}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Covariance-aware comparison selection. The reference descriptor is fitted using local competitors and scored against both local and mined distant competitors to set the mixture weight. The resulting ordered sequence is fixed for inference.\relax }}{11}{}\protected@file@percent }
+\newlabel{fig:pipeline}{{2}{11}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{12}{}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{12}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Experimental setup}{12}{}\protected@file@percent }
+\newlabel{sec:protocol}{{5.1}{12}}
+\@writefile{toc}{\contentsline {paragraph}{Datasets and metrics}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stereo matching settings}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparison selection settings}{12}{}\protected@file@percent }
+\citation{ahlberg2019,ahlberg2021}
+\@writefile{toc}{\contentsline {paragraph}{Compared methods}{13}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Statistical analysis and effect of the number of comparisons}{13}{}\protected@file@percent }
+\newlabel{sec:length}{{5.2}{13}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Correlations of comparison-level margin contributions for (a) local offset $+1$ and (b) distant absolute offsets $[17,32]$, using the hierarchical clustering order from (a) for both matrices. Panel (c) averages the off-diagonal correlation densities equally across the six local or three distant strata.\relax }}{14}{}\protected@file@percent }
+\newlabel{fig:margin_correlations}{{3}{14}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Individual variance and cross-covariance contributions along the selected path, each divided by $(81K)^2$. Panels (a) and (b) average the within-stratum quantities using the local weights of Eq.\nobreakspace  {}\textup  {\hbox {\mathsurround \z@ \normalfont  (\ignorespaces 26\hbox {}\unskip \@@italiccorr )}} and equal weights across distant intervals, respectively.\relax }}{14}{}\protected@file@percent }
+\newlabel{fig:margin_variance}{{4}{14}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Mean--variance paths for (a) local offset $+1$ and (b) distant absolute offsets $[33,255]$, with separate axis ranges. Gray contours indicate equal Cantelli scores. Color encodes $K$ on a square-root scale. Open and filled markers denote $K=1$ and $K=136$, and arrows indicate increasing $K$.\relax }}{15}{}\protected@file@percent }
+\newlabel{fig:mean_variance_path}{{5}{15}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Matching performance and joint training score over descriptor length. In panels (a)--(e), the upper plots show all lengths ($K=1$ to $136$), and the lower plots focus on $K=16$ to $136$. Dashed lines denote Full136. Panel (f) shows the joint training scores for the three evaluation protocols and an enlarged view near the M1 and M2 minima. Open circles denote minima in panels (a)--(f). Panels (g)--(i) show Full136 minus Proposed for the seven tested sparse lengths, with pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed.\relax }}{16}{}\protected@file@percent }
+\newlabel{fig:lengthcurve}{{6}{16}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Comparison with existing methods}{17}{}\protected@file@percent }
+\newlabel{sec:references}{{5.3}{17}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison at $K=48$. Full136 is the full shared candidate-set reference. Random and GACT entries give mean $\pm $ standard deviation across 20 and five runs, respectively. Bold marks the lowest mean error.\relax }}{17}{}\protected@file@percent }
+\newlabel{tab:baselines48}{{1}{17}}
+\citation{hirschmuller2008}
+\citation{kolmogorov2006}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Matching errors at the seven tested lengths. Shading indicates mean $\pm $ one run-to-run standard deviation of the dataset score, across 20 runs for Random and five for GACT. The diamond shows Center48.\relax }}{18}{}\protected@file@percent }
+\newlabel{fig:matching_baselines}{{7}{18}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Evaluation with different disparity estimation methods}{18}{}\protected@file@percent }
+\newlabel{sec:backendtransfer}{{5.4}{18}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Matching errors under SGM (a)--(e) and paired error reductions relative to Full136 (f)--(h). Shading gives pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed. Corresponding panels in Fig.\nobreakspace  {}9\hbox {} use the same vertical scales.\relax }}{19}{}\protected@file@percent }
+\newlabel{fig:backendsgm}{{8}{19}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Matching errors at fixed descriptor lengths for each disparity estimation method. Bold marks the lower error within each method and metric.\relax }}{19}{}\protected@file@percent }
+\newlabel{tab:backends48}{{2}{19}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Matching errors under TRW-S (a)--(e) and paired error reductions relative to Full136 (f)--(h). Shading gives pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed.\relax }}{20}{}\protected@file@percent }
+\newlabel{fig:backendtrws}{{9}{20}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Ablation study}{21}{}\protected@file@percent }
+\newlabel{sec:ablations}{{5.5}{21}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Comparison selection variants. All variants share the candidate set, data splits and matching settings.\relax }}{21}{}\protected@file@percent }
+\newlabel{tab:ablation_design}{{3}{21}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Comparison selection ablations under WTA at $K=64$. Bold marks the lowest error.\relax }}{21}{}\protected@file@percent }
+\newlabel{tab:ablations64}{{4}{21}}
+\@writefile{toc}{\contentsline {paragraph}{Effect of covariance modeling}{21}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Matching errors for the four selectors under WTA.\relax }}{22}{}\protected@file@percent }
+\newlabel{fig:ablationmetrics}{{10}{22}}
+\@writefile{toc}{\contentsline {paragraph}{Effect of competing disparity sampling}{22}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Paired error differences under WTA. Positive values indicate lower error for Proposed. Shading gives pointwise paired 95\% bootstrap confidence intervals over evaluation units.\relax }}{23}{}\protected@file@percent }
+\newlabel{fig:budgetpaired}{{11}{23}}
+\@writefile{toc}{\contentsline {paragraph}{Disparity maps and matching costs}{23}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Middlebury disparity crops at $K=64$. Each column uses one disparity scale. Red marks Bad3 outliers, light gray marks unavailable ground truth and blue-gray marks pixels outside evaluation support with available ground truth. Percentages denote full-scene Bad3. The three Playroom pixels are used in Fig.\nobreakspace  {}14\hbox {}.\relax }}{24}{}\protected@file@percent }
+\newlabel{fig:m1qual}{{12}{24}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces KITTI disparity crops at $K=64$ on a common scale within each column. Red marks D1 outliers. Light gray in the ground truth and blue tint in the predictions mark unlabeled pixels. Percentages denote full-scene D1-all.\relax }}{25}{}\protected@file@percent }
+\newlabel{fig:kittiqual}{{13}{25}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and conclusion}{25}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{25}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Matching costs at three Playroom pixels. The aggregated Hamming cost is divided by $81K$ with $K=64$. Markers and labels give the minimizing disparities over the full legal range. Dashed vertical lines give ground truth. Panels (a) and (b) display disparities 0--40, and panel (c) displays the full legal range.\relax }}{26}{}\protected@file@percent }
+\newlabel{fig:realpixel}{{14}{26}}
+\bibstyle{elsarticle-num}
+\bibdata{references}
+\bibcite{zabih1994}{{1}{}{{}}{{}}}
+\bibcite{hirschmuller2009}{{2}{}{{}}{{}}}
+\bibcite{tippetts2016}{{3}{}{{}}{{}}}
+\bibcite{humenberger2010}{{4}{}{{}}{{}}}
+\bibcite{chang2010}{{5}{}{{}}{{}}}
+\bibcite{fife2013}{{6}{}{{}}{{}}}
+\bibcite{ahlberg2021}{{7}{}{{}}{{}}}
+\bibcite{huang2022}{{8}{}{{}}{{}}}
+\bibcite{zinner2008}{{9}{}{{}}{{}}}
+\bibcite{spangenberg2013}{{10}{}{{}}{{}}}
+\bibcite{lee2016}{{11}{}{{}}{{}}}
+\bibcite{ahlberg2019}{{12}{}{{}}{{}}}
+\bibcite{brief2010}{{13}{}{{}}{{}}}
+\bibcite{orb2011}{{14}{}{{}}{{}}}
+\bibcite{alahi2012}{{15}{}{{}}{{}}}
+\bibcite{binboost2013}{{16}{}{{}}{{}}}
+\bibcite{suarez2020}{{17}{}{{}}{{}}}
+\bibcite{bertsimas2005}{{18}{}{{}}{{}}}
+\bibcite{scharstein2014}{{19}{}{{}}{{}}}
+\bibcite{middleburyv3}{{20}{}{{}}{{}}}
+\bibcite{middlebury2014web}{{21}{}{{}}{{}}}
+\bibcite{menze2015}{{22}{}{{}}{{}}}
+\bibcite{hirschmuller2008}{{23}{}{{}}{{}}}
+\bibcite{kolmogorov2006}{{24}{}{{}}{{}}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\gdef \@abspage@last{30}

@@ -1,0 +1,9 @@
+dataset,metric,K,error,source
+KITTI,D1-all,46,15.779785248936388,test
+M1,Bad3,72,22.53694196334931,test
+M1,EPE,34,9.978294225530428,test
+M2,Bad3,37,20.85092732453925,test
+M2,EPE,30,10.4685026021614,test
+KITTI,Joint selection score,15,0.5648340923769721,train
+M1,Joint selection score,12,0.4898766958895145,train
+M2,Joint selection score,11,0.4903749130365895,train

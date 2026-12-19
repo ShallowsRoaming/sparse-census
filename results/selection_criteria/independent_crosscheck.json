@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "independent_point_estimate_checks": 385,
+  "tolerance": 1e-10,
+  "implementation": "stdlib csv/math independently reads original shard CSVs; no imports of main aggregation code",
+  "scope": "all aggregate error/EPE estimates, all paired point differences, interval ordering and win/loss counts; does not independently recompute bootstrap quantiles"
+}

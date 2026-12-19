@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Comparison at $K=48$. Full136 is the full shared candidate-set reference. Random and GACT entries give mean $\pm$ standard deviation across 20 and five runs, respectively. Bold marks the lowest mean error.}\label{tab:baselines48}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+ &  & \multicolumn{2}{c}{M1} & \multicolumn{2}{c}{M2} & KITTI \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}
+Method & $K$ & Bad3 (\%) & EPE (px) & Bad3 (\%) & EPE (px) & D1-all (\%) \\
+\midrule
+Center48 & 48 & 23.555 & 10.965 & 21.955 & 11.032 & 19.207 \\
+Random & 48 & 23.164 $\pm$ 0.139 & 10.726 $\pm$ 0.131 & 21.855 $\pm$ 0.161 & 11.189 $\pm$ 0.121 & 16.803 $\pm$ 0.193 \\
+GACT & 48 & 22.941 $\pm$ 0.094 & 10.569 $\pm$ 0.072 & 21.425 $\pm$ 0.068 & 10.942 $\pm$ 0.082 & 16.132 $\pm$ 0.037 \\
+Proposed & 48 & \textbf{22.647} & \textbf{10.118} & \textbf{21.020} & \textbf{10.746} & \textbf{15.800} \\
+\addlinespace[2pt]
+Full136 & 136 & 22.913 & 10.566 & 21.576 & 10.997 & 16.465 \\
+\bottomrule
+\end{tabular}
+\end{table}

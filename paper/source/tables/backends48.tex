@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Matching errors at fixed descriptor lengths for each disparity estimation method. Bold marks the lower error within each method and metric.}\label{tab:backends48}
+\begin{tabular}{@{}llcrrrrr@{}}
+\toprule
+ &  &  & \multicolumn{2}{c}{M1} & \multicolumn{2}{c}{M2} & KITTI \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Estimator & Descriptor & $K$ & Bad3 (\%) & EPE (px) & Bad3 (\%) & EPE (px) & D1-all (\%) \\
+\midrule
+WTA & Proposed & 48 & \textbf{22.647} & \textbf{10.118} & \textbf{21.020} & \textbf{10.746} & \textbf{15.800} \\
+ & Full136 & 136 & 22.913 & 10.566 & 21.576 & 10.997 & 16.465 \\
+\addlinespace[3pt]
+SGM & Proposed & 48 & \textbf{16.674} & \textbf{5.051} & \textbf{14.882} & 5.337 & \textbf{8.427} \\
+ & Full136 & 136 & 16.956 & 5.390 & 15.210 & \textbf{5.233} & 8.552 \\
+\addlinespace[3pt]
+TRW-S & Proposed & 48 & \textbf{16.867} & \textbf{5.298} & \textbf{14.318} & \textbf{4.516} & \textbf{7.342} \\
+ & Full136 & 136 & 17.021 & 5.435 & 14.898 & 4.628 & 7.466 \\
+\bottomrule
+\end{tabular}
+\end{table}

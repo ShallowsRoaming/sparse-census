@@ -1,0 +1,24 @@
+{
+  "version": "20261112-calibration-v1",
+  "status": "FROZEN_BEFORE_CALIBRATION",
+  "scope": "18 original outer splits; training-side common Full136 reference only",
+  "training_scene_rule": "Sort original fit scenes by id; first scene and middle scene among remaining scenes of a different family (KITTI uses scene id as family). M2 uses M1 fit data.",
+  "candidates": [
+    {"p1": 0.01, "p2": 0.04},
+    {"p1": 0.01, "p2": 0.12},
+    {"p1": 0.03, "p2": 0.12},
+    {"p1": 0.03, "p2": 0.36},
+    {"p1": 0.06, "p2": 0.24},
+    {"p1": 0.06, "p2": 0.72}
+  ],
+  "candidate_rationale": "Fixed 3x2 grid of P1 scales 0.01,0.03,0.06 and P2/P1 ratios 4,12, in normalized cost units; choose before viewing calibration scores",
+  "solver_parameters": {"diagonal": true, "maxiter": 40, "eps": -1.0},
+  "stopping": "TRW-S exactly 40 iterations for calibration and formal evaluation, zero initial messages. No score-dependent early termination; save primal, lower bound, gap and actual iterations.",
+  "selection": "Per split and backend, minimize Full136 training bad3 percentage (Middlebury families equal weight) or official D1 percentage pooled over valid pixels (KITTI). Exact tie uses earlier listed candidate. Reuse selected parameters across all masks and all K.",
+  "unary": "Original 9x9 Census sum / (81*K), float32, 256 labels, original geometry-only domain, invalid cost 10000",
+  "pairwise": "8-neighbor equal edge weights; 0 if equal, P1 if disparity difference 1, P2 otherwise",
+  "formal_core": {"methods": ["C_ruleM_full", "D_ruleM_diag"], "budgets": [8,16,24,32,48,64,96], "reference": "Full136 once per scene", "backends": ["SGM","TRWS"]},
+  "resource_evidence": {"probe": "shoalroaming/census-backend-probe-20261112", "peak_RSS_GiB": 9.560859680175781, "KITTI_TRWS_20_iterations_seconds": [180.1654,182.4513]},
+  "formal_sharding": "Each KITTI physical job one scene and one backend; Middlebury one held-out split and one backend, with prediction-level resumable outputs and 10-hour soft stop. Use measured 40-iteration calibration throughput to revise only physical sharding before formal submission.",
+  "preservation": "Original masks, source, split, WTA outputs and paper are unchanged. No formal test evaluation in calibration. A/B are a later batch under the same parameters."
+}

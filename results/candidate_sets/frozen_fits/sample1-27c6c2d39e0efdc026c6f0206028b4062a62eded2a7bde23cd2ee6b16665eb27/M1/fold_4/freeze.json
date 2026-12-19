@@ -1,0 +1,186 @@
+{
+  "F": 0.19366150663907777,
+  "L": 0.14563127783141908,
+  "anchor_hashes": {
+    "Adirondack": "88dd70e816b72f2171711a5fd89a6d9df2678bb70875e0d1f82869d41c204dde",
+    "ArtL": "fe0b56f4fa0dfd5733ba9f56a8350ff1c133d2cc9b023e7573619bf59b2005e5",
+    "Jadeplant": "8f2899e5e7f298fac90066735d1b5d071e1c762ac7e78c8d94fe81f2a7659e37",
+    "Piano": "9498429f4c512ded3c3cf03a7b955d28ad505ca8a6d2f812075342a8f18c449f",
+    "PianoL": "64cff33edc7d721b3645587bfd3ba990fa5b017256438d57330402dac2302549",
+    "Pipes": "d5658a114dae4991d5d00508736aaf83c44e907c7df4de70b2712619ab3a813e",
+    "Playroom": "2c9b908241a07cfec0656492af303bc4cbbe9c02284a95bc01dc30bfd475cd3c",
+    "Playtable": "e3f107e845e67f3508526d3204c5d589fecd6813c6f8a01a9de4d247f1bbf848",
+    "PlaytableP": "cabaa09024d273d873c3d24107918496cd9922c0beba38655f00b3000a4e9399",
+    "Recycle": "8f4414041ad6a397f87546427de9376e298d97480aac5b249e76f7069c6ce88d",
+    "Shelves": "a28176b973f42596fccdae4db0a69eb6328033ec0deb5bb26dd820839ddf2bdd",
+    "Teddy": "bd4683fa61e1ead0ea9c81b00483ca44701546cb24119ba58a39f733667ec610",
+    "Vintage": "f9ddf13e2caeecc316ba0969ae29183b51eb0cbd81fb5dc8a49b2076debad879"
+  },
+  "artifacts": {
+    "mining.json": "8ab8d15aacfab8fe27b81542b4f8f633bcce4b18e2ba3655ac1b4e5de8eb8daf",
+    "paths.json": "ab8efb59299f7b96f4fe64da4f9fb2c8cdc148abb7e24e181e753ca0b4472a11",
+    "training_moments.npz": "2a11507e77da9bbe814143edcfd66a9abc03ac7403636d9bc79bd4289595d1c8"
+  },
+  "candidate_sha256": "27c6c2d39e0efdc026c6f0206028b4062a62eded2a7bde23cd2ee6b16665eb27",
+  "coverage": [
+    {
+      "local_valid": 499,
+      "sampled": 512,
+      "scene": "Adirondack"
+    },
+    {
+      "local_valid": 443,
+      "sampled": 512,
+      "scene": "ArtL"
+    },
+    {
+      "local_valid": 469,
+      "sampled": 512,
+      "scene": "Jadeplant"
+    },
+    {
+      "local_valid": 463,
+      "sampled": 512,
+      "scene": "Piano"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "PianoL"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Pipes"
+    },
+    {
+      "local_valid": 439,
+      "sampled": 512,
+      "scene": "Playroom"
+    },
+    {
+      "local_valid": 464,
+      "sampled": 512,
+      "scene": "Playtable"
+    },
+    {
+      "local_valid": 474,
+      "sampled": 512,
+      "scene": "PlaytableP"
+    },
+    {
+      "local_valid": 493,
+      "sampled": 512,
+      "scene": "Recycle"
+    },
+    {
+      "local_valid": 444,
+      "sampled": 512,
+      "scene": "Shelves"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Teddy"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "Vintage"
+    }
+  ],
+  "evaluation_scenes": [
+    "Motorcycle",
+    "MotorcycleE"
+  ],
+  "far_n": [
+    6034,
+    6018,
+    5852
+  ],
+  "fit_scenes": [
+    "Adirondack",
+    "ArtL",
+    "Jadeplant",
+    "Piano",
+    "PianoL",
+    "Pipes",
+    "Playroom",
+    "Playtable",
+    "PlaytableP",
+    "Recycle",
+    "Shelves",
+    "Teddy",
+    "Vintage"
+  ],
+  "identity": "ab6359ef5ada120e6368fe1a0788c4976ad5770e136eef59a64e54e6f2d0339a",
+  "lambda": 0.5707799148788488,
+  "local_n": 6034,
+  "local_reference": [
+    16,
+    113,
+    101,
+    127,
+    23,
+    108,
+    74,
+    9,
+    39,
+    83,
+    55,
+    6,
+    96,
+    77,
+    50,
+    122,
+    10,
+    85,
+    32,
+    109,
+    73,
+    72,
+    31,
+    134,
+    53,
+    114,
+    26,
+    8,
+    94,
+    60,
+    133,
+    129,
+    47,
+    25,
+    2,
+    135,
+    17,
+    112,
+    124,
+    102,
+    81,
+    43,
+    110,
+    65,
+    90,
+    24,
+    18,
+    40,
+    125,
+    116,
+    63,
+    4,
+    28,
+    67,
+    130,
+    44,
+    98,
+    105,
+    33,
+    52,
+    41,
+    45,
+    82,
+    13
+  ],
+  "record_sha256": "1dc47ff370179ef4d120737e38ea1a58cb437f7f18ef4c86f6a79912cb8d8ffd"
+}

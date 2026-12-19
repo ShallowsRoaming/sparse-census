@@ -1,0 +1,117 @@
+{
+  "status": "FROZEN",
+  "purpose": "Compare selection objectives under the existing Census experimental protocol",
+  "methods": [
+    "C0",
+    "MHUB",
+    "EPH",
+    "FH",
+    "WTA01"
+  ],
+  "new_methods": [
+    "MHUB",
+    "EPH",
+    "FH",
+    "WTA01"
+  ],
+  "primary_comparison": "WTA01_minus_C0",
+  "explanatory_comparisons": [
+    "MHUB_minus_EPH",
+    "FH_minus_WTA01"
+  ],
+  "primary_K": 64,
+  "evaluation_budgets": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "selection_max_K": 96,
+  "candidate_edges": 136,
+  "descriptor_support": [
+    7,
+    7
+  ],
+  "aggregation_window": [
+    9,
+    9
+  ],
+  "disparities": {
+    "min": 0,
+    "max_inclusive": 255
+  },
+  "gamma_primary": {
+    "MHUB": 0.01,
+    "EPH": 0.01,
+    "FH": 0.01
+  },
+  "gamma_sensitivity_proposal": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "sensitivity_scope_decision": "Fix before reading formal outer evaluation outcomes",
+  "greedy_candidate_ties": "strict improvement; canonical smallest edge index for exact equal scores",
+  "WTA_disparity_ties": "smallest legal disparity",
+  "floating_score_dtype": "float64",
+  "moment_covariance_normalization": "N",
+  "C0_policy": "Reuse frozen path and all original numerical rules; verify exact reconstruction",
+  "training_anchors": "Original geometry-sampled 512 anchors per fit scene; original six-offset-valid good indices",
+  "pairwise_inputs": "Original frozen local/hard-far observations, reference mask, mining decisions, lambda, pi_g and N_g",
+  "full_disparity_anchor_weighting": "equal per eligible anchor; identical for FH and WTA01",
+  "datasets": {
+    "M1": {
+      "splits": 12,
+      "evaluation_scenes": 15,
+      "aggregation": "family_equal"
+    },
+    "M2": {
+      "splits": 1,
+      "training": "all_M1",
+      "evaluation_scenes": 13,
+      "aggregation": "scene_equal"
+    },
+    "KITTI": {
+      "splits": 5,
+      "fit_scenes_per_fold": 160,
+      "heldout_scenes_per_fold": 40,
+      "aggregation": "valid_pixel_pooled"
+    }
+  },
+  "KITTI_full_cost_policy": "Create separate derived cost cache from 7px reflect-padded images at shifted anchors, legal original d<=x; verify equality with original cache on d<=x-7",
+  "KITTI_metric_policy": "Reuse official C++ scoring and PNG convention; freeze per-anchor/disparity error table checked against adapter",
+  "FH_definition": "hinge(gamma - (min_bad_cost - min_good_cost)/(81*K)); good/bad sets from exact dataset error indicator",
+  "fit_vs_heldout_gap": "Matched diagnostic anchor support and weighting; formal full-image scores reported separately",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_units": {
+    "M1": "family",
+    "M2": "scene",
+    "KITTI": "scene with pooled counts recomputed"
+  },
+  "task_organization": "One split per task; methods serial within task; cost caches shared",
+  "preflight_training_only": [
+    {
+      "dataset": "M1",
+      "fold": "1"
+    },
+    {
+      "dataset": "KITTI",
+      "fold": "0"
+    }
+  ],
+  "main_new_selection_paths": 72,
+  "main_new_full_image_prediction_records": 6384,
+  "launch_state": "No training or Kaggle submission performed by this design document",
+  "gamma_sensitivity_enabled": false,
+  "study_id": "census-objectives-primary-20261104-v1",
+  "implementation": {
+    "cost_layout": "anchor,edge,disparity",
+    "native_hinge": "integer numerator with gamma=1/100",
+    "threads": 2,
+    "full_image": "integer packed XOR/popcount and exact 9x9 sum; verified against original backend and archived C0 hashes",
+    "sensitivity_scope": "Primary gamma only; sensitivity not selected from formal outcomes"
+  }
+}

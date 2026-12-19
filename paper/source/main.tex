@@ -1,0 +1,399 @@
+\input{preamble.tex}
+\begin{document}
+\begin{frontmatter}
+\title{Understanding Sparse Census for Stereo Matching\\through Joint Margin Statistics}
+\author[xjtu]{Hu Yujue\corref{cor1}}
+\ead{huyujue42@gmail.com}
+\cortext[cor1]{Corresponding author}
+\affiliation[xjtu]{organization={School of Instrument Science and Technology, Xi'an Jiaotong University}, city={Xi'an}, postcode={710049}, country={China}}
+\begin{abstract}
+Sparse Census descriptors can outperform their full counterparts in stereo matching, suggesting that matching accuracy depends on the composition of the comparison subset as well as its size. We analyze this behavior through the joint statistics of individual contributions to the aggregated cost margin between a competing disparity and the reference disparity. Using Cantelli's inequality, we derive a condition under which adding comparisons increases the upper bound on pairwise matching risk even when the expected margin increases. We construct a moment-based surrogate criterion and use forward selection with statistics estimated from nearby competitors and low-cost distant competitors. Experiments on Middlebury and KITTI 2015 show that the selected descriptors achieve lower errors than the 20-run mean of random selection on all five metrics at the seven tested sparse lengths. Along the selection paths, the lowest observed outlier rates (Bad3 on Middlebury M1 and M2 and D1-all on KITTI) are 0.376, 0.726 and 0.686 percentage points below those of the full set of 136 sampled comparisons, respectively. At 64 comparisons, accounting for cross-covariances reduces the outlier rates by 0.645, 0.540 and 1.464 percentage points relative to diagonal covariance selection. The selected descriptors use equally weighted Hamming costs and achieve lower errors than the full set at several lengths under semi-global matching and sequential tree-reweighted message passing.
+\end{abstract}
+\begin{keyword}
+Census transform \sep Stereo matching \sep Comparison selection \sep Covariance \sep Disparity margin
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+Stereo matching is a fundamental task in computer vision with applications in three-dimensional reconstruction, autonomous driving and robotics. The accuracy of disparity estimation depends in part on how well the matching cost discriminates between correct and incorrect correspondences. The Census transform (CT)~\cite{zabih1994} encodes relative intensity order within a local neighborhood and is robust to radiometric differences~\cite{hirschmuller2009}. Its binary representation and Hamming-based matching are also attractive for systems with limited computational resources~\cite{tippetts2016}.
+
+Conventional Census compares the center pixel with each of its neighbors, so the descriptor length grows with the spatial support. Sparse Census retains a large support while shortening the descriptor by sampling neighboring pixels~\cite{humenberger2010,chang2010}. Generalized Census relaxes the center constraint by allowing comparisons between arbitrary pairs of pixels in the window~\cite{fife2013}. Data-driven strategies select comparison patterns based on matching performance~\cite{ahlberg2021,huang2022}. Some selected sparse patterns have been found to achieve higher matching accuracy than their full counterparts~\cite{fife2013,huang2022}, raising the question of how removing intensity comparisons can improve disparity estimation.
+
+Fife and Archibald~\cite{fife2013} observed that comparisons can be repeated during cost aggregation. When disparity estimation minimizes an aggregated matching cost, the discrimination between two disparity hypotheses depends on the difference between their costs. For Census with Hamming distance and additive cost aggregation, this difference is a sum of equally weighted comparison-level contributions. The contributions of distinct comparisons can also be statistically dependent, affecting the variance of their sum. This motivates a joint statistical analysis of how the composition of a comparison subset affects disparity discrimination.
+
+We model each comparison's contribution to the aggregated cost margin as a random variable and derive a condition under which adding comparisons increases a Cantelli upper bound on pairwise matching risk. Even a comparison with a positive expected margin contribution can increase the bound through its effect on margin variance. Based on the joint margin statistics, we construct a surrogate selection criterion and use forward search to obtain a nested sequence of comparison subsets. We estimate the joint moments from nearby competitors and low-cost distant competitors.
+
+The main contributions are as follows.
+\begin{enumerate}[leftmargin=*]
+\item We formulate the joint statistics of Census comparison contributions to the disparity cost margin and derive the condition under which adding comparisons increases the pairwise risk bound. We examine the statistical dependence among comparison-level margin contributions and its contribution to margin variance using training observations.
+\item We develop a covariance-aware selection criterion that evaluates each candidate jointly with the selected comparisons. The resulting forward selection procedure uses statistics estimated from nearby competitors and low-cost distant competitors to construct nested Census descriptors.
+\item We evaluate the effects of descriptor length, covariance modeling and competitor sampling on Middlebury and KITTI 2015. We also examine the performance of the selected subsets under winner-takes-all (WTA), semi-global matching (SGM) and sequential tree-reweighted message passing (TRW-S).
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+\subsection{Census transform and comparison selection}
+Early sparse Census work reduced descriptor length while retaining spatial support. Zinner et al.~\cite{zinner2008} and Humenberger et al.~\cite{humenberger2010} used sparse spatial sampling and studied the relation between support and matching performance. Chang et al.~\cite{chang2010} used six center-to-neighbor comparisons in a $5\times5$ neighborhood for Mini-Census.
+
+Fife and Archibald~\cite{fife2013} designed sparse patterns using the matching performance of individual comparison points and found that some patterns outperformed the full transform. Their generalized transform allows both endpoints to vary and addresses repeated comparisons during aggregation. Center-symmetric Census compares positions reflected about the window center~\cite{spangenberg2013}. Star-Census uses a symmetric pattern of separated pixel pairs to improve robustness to image noise~\cite{lee2016}.
+
+Ahlberg et al.~\cite{ahlberg2019} used a genetic algorithm to learn non-centric comparison patterns from disparity estimation errors. Their subsequent genetic algorithm Census transform (GACT) study examined window size, shape and sparsity~\cite{ahlberg2021}. Huang and Yang~\cite{huang2022} progressively selected comparison points using the structural similarity between predicted and ground-truth disparity maps. They observed that selecting an influential point reduced the importance of neighboring candidates, indicating that the usefulness of a comparison point depends on the existing pattern.
+
+\subsection{Statistical dependence in binary descriptor selection}
+BRIEF uses binary intensity comparisons and Hamming distance for local feature matching~\cite{brief2010}. ORB selects tests with high variance and low pairwise correlation~\cite{orb2011}. FREAK applies a related selection principle to pairs of regions on a retinal sampling pattern~\cite{alahi2012}. Supervised approaches also learn discriminative tests. BinBoost builds complementary binary hash functions by boosting~\cite{binboost2013}, and BEBLID learns equally weighted binary tests from labeled image patch pairs~\cite{suarez2020}.
+
+The statistical dependence considered in ORB and FREAK is between the binary test responses. In stereo matching, disparity estimation depends on the relative costs of competing disparity hypotheses. We study statistical dependence between the contributions of individual Census comparisons to the aggregated cost margin. The resulting joint statistics characterize how a subset of comparisons affects the mean and variance of the margin, which provide the basis for a pairwise risk bound and a covariance-aware selection criterion.
+
+\section{Joint statistical analysis of Census comparisons}\label{sec:margin}
+\subsection{Census matching cost}
+Let $I^L$ and $I^R$ denote the rectified left and right grayscale images. Each comparison $e=(a_e,b_e)$ in the candidate set $\mathcal E=\{e_1,\ldots,e_M\}$ is specified by two distinct spatial offsets. The corresponding binary test at pixel $p$ in image $I$ is
+\begin{equation}
+ B_e(I,p)=\mathbb 1\{I(p+a_e)>I(p+b_e)\}.
+\end{equation}
+A zero offset corresponds to the center pixel. Figure~\ref{fig:comparison_patterns} illustrates different Census comparison patterns on a $7\times7$ support. Conventional Census uses all 48 center-to-neighbor pairs, whereas sparse center-based Census retains a subset of these pairs. Center-symmetric Census compares 24 pairs of pixels at opposing offsets~\cite{spangenberg2013}. Generalized Census allows arbitrary pairs of distinct pixels within the window~\cite{fife2013}. We consider comparison selection within this generalized formulation.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/census_comparison_patterns.pdf}
+\caption{Census comparison patterns on a $7\times7$ support. Panels (a)--(d) illustrate conventional, sparse, center-symmetric and generalized comparisons. Panel (e) shows the first 16 selected comparisons of the M2 descriptor sequence described in Section~\ref{sec:protocol}.}\label{fig:comparison_patterns}
+\end{figure}
+
+For a selected subset $S\subseteq\mathcal E$, the matching cost at pixel $p$ and disparity $d$ is given by the Hamming distance
+\begin{equation}
+ c_S(p,d)=\sum_{e\in S}[B_e(I^L,p)\oplus B_e(I^R,p-(d,0))],
+\end{equation}
+where $\oplus$ denotes exclusive OR. Summing the matching costs over the neighborhood $\mathcal N(p)$ gives the aggregated cost
+\begin{equation}
+ C_S(p,d)=\sum_{q\in\mathcal N(p)}c_S(q,d).
+\end{equation}
+The winner-takes-all (WTA) strategy selects the disparity with the lowest aggregated cost from the set of valid disparities $\mathcal D(p)$,
+\begin{equation}
+ \hat d_S(p)=\arg\min_{d\in\mathcal D(p)}C_S(p,d).
+\end{equation}
+Ties are resolved in favor of the smaller disparity. Interchanging the sums over the neighborhood and comparisons gives the additive decomposition
+\begin{equation}
+ C_S(p,d)=\sum_{e\in S}C_{\{e\}}(p,d).
+\end{equation}
+
+\subsection{Joint statistical modeling of disparity discrimination}
+Let $d_0(p)$ denote the reference disparity obtained by rounding the ground-truth disparity to the nearest integer. Disparity discrimination depends on the cost difference between the reference and competing disparities. For a valid reference disparity and a competing disparity $d\in\mathcal D(p)$ with $d\ne d_0(p)$, we define the margin contribution of comparison $e$ as
+\begin{equation}\label{eq:comparison_margin}
+ Z_e(p,d)=C_{\{e\}}(p,d)-C_{\{e\}}(p,d_0(p)).
+\end{equation}
+By additivity of the aggregated cost, the margin of subset $S$ is
+\begin{equation}
+ M_S(p,d)=C_S(p,d)-C_S(p,d_0(p))=\sum_{e\in S}Z_e(p,d).
+\end{equation}
+A positive margin favors the reference disparity. We define the pairwise matching risk as the probability of a nonpositive margin, including cost ties,
+\begin{equation}
+ \Pr(M_S\leq0).
+\end{equation}
+The margin vector $\bm Z=(Z_{e_1},\ldots,Z_{e_M})^\top$ varies across image locations and competing disparities. We group the observations into competition strata according to local disparity offsets or distant disparity intervals (Section~\ref{sec:selection}). For a given stratum $g$, the conditional mean vector and covariance matrix are
+\begin{equation}
+ \bm\mu_g=\mathbb E[\bm Z\mid g],
+\end{equation}
+\begin{equation}
+ \bm\Sigma_g=\operatorname{Cov}(\bm Z\mid g).
+\end{equation}
+Let $\bm 1_S$ denote the binary indicator vector of subset $S$. The conditional mean and variance of the subset margin are
+\begin{equation}
+ m_g(S)=\bm 1_S^\top\bm\mu_g=\sum_{e\in S}\mu_{g,e},
+\end{equation}
+\begin{equation}\label{eq:margin_variance}
+ v_g(S)=\bm 1_S^\top\bm\Sigma_g\bm 1_S
+ =\sum_{e\in S}\Sigma_{g,ee}+2\sum_{\substack{e<f\\ e,f\in S}}\Sigma_{g,ef}.
+\end{equation}
+The expected margin is additive, whereas its variance also depends on the cross-covariances among the selected margin contributions. Relative to the sum of individual variances, positive cross-covariances increase the margin variance and negative cross-covariances reduce it.
+
+For $m_g(S)>0$, Cantelli's inequality~\cite{bertsimas2005} bounds the probability of a nonpositive margin using only its mean and variance,
+\begin{equation}
+ \Pr(M_S\leq0\mid g)\leq \frac{v_g(S)}{v_g(S)+m_g(S)^2}.
+\end{equation}
+Using the trivial upper bound of one for a nonpositive mean, we define the pairwise risk bound as
+\begin{equation}\label{eq:cantelli_bound}
+ R_g(S)=\begin{cases}
+ \dfrac{v_g(S)}{v_g(S)+m_g(S)^2},&m_g(S)>0,\\[5pt]
+ 1,&m_g(S)\leq0.
+ \end{cases}
+\end{equation}
+The bound characterizes pairwise matching risk within each competition stratum and forms the basis for comparison selection in Section~\ref{sec:selection}.
+
+\subsection{Statistical analysis of sparse Census}\label{sec:harmful}
+Consider a retained subset $S$ and its complement $T$ in the candidate set $\mathcal E$,
+\begin{equation}
+ \mathcal E=S\cup T,\qquad S\cap T=\varnothing.
+\end{equation}
+The full-set margin is
+\begin{equation}
+ M_{\mathcal E}=M_S+M_T.
+\end{equation}
+For a fixed competition stratum, we omit the stratum index. The mean and variance of the full-set margin are
+\begin{equation}
+ m_{\mathcal E}=m_S+m_T,
+\end{equation}
+\begin{equation}
+ v_{\mathcal E}=v_S+v_T+2c_{ST},
+\end{equation}
+where
+\begin{equation}
+ c_{ST}=\operatorname{Cov}(M_S,M_T)
+ =\sum_{e\in S}\sum_{f\in T}\operatorname{Cov}(Z_e,Z_f).
+\end{equation}
+When both $m_S$ and $m_S+m_T$ are positive, $R(S)<R(\mathcal E)$ is equivalent to
+\begin{equation}
+ \frac{v_S}{v_S+m_S^2}
+ <\frac{v_S+v_T+2c_{ST}}{v_S+v_T+2c_{ST}+(m_S+m_T)^2}.
+\end{equation}
+Rearranging gives
+\begin{equation}\label{eq:subsetcondition}
+ m_S^2(v_T+2c_{ST})>v_S(2m_Sm_T+m_T^2).
+\end{equation}
+Even when $m_T>0$, the variance increment $v_T+2c_{ST}$ can be large enough to satisfy this condition. In this case, the sparse subset has a lower pairwise risk bound despite its smaller expected margin.
+
+For a single candidate $e\in\mathcal E\setminus S$, let
+\begin{equation}
+ a=\mu_e,\qquad b=\Sigma_{ee}+2\sum_{i\in S}\Sigma_{ie}
+\end{equation}
+be the mean and variance increments from adding $e$ to $S$. If $m_S>0$ and $m_S+a>0$, the addition increases the risk bound if and only if
+\begin{equation}\label{eq:harmful}
+ m_S^2b>v_S(2m_Sa+a^2).
+\end{equation}
+The variance increment includes the variance of the candidate's margin contribution and its cross-covariances with the selected contributions. This motivates a selection criterion that evaluates each candidate jointly with the current subset.
+
+\section{Covariance-aware Census comparison selection}\label{sec:selection}
+\subsection{Comparison selection criterion}
+For each competition stratum $g$, let $\bm z_{g,n}$ denote the $n$th observed margin vector and $N_g$ the number of eligible training observations. We estimate the mean vector and covariance matrix as
+\begin{equation}
+\begin{aligned}
+ \hat{\bm\mu}_g&=\frac{1}{N_g}\sum_{n=1}^{N_g}\bm z_{g,n},\\
+ \hat{\bm\Sigma}_g&=\frac{1}{N_g}\sum_{n=1}^{N_g}(\bm z_{g,n}-\hat{\bm\mu}_g)
+ (\bm z_{g,n}-\hat{\bm\mu}_g)^\top .
+\end{aligned}
+\end{equation}
+Substituting these estimates into Eq.~\eqref{eq:cantelli_bound} gives the empirical score
+\begin{equation}
+ \hat R_g(S)=\begin{cases}
+ \dfrac{\hat v_g(S)}{\hat v_g(S)+\hat m_g(S)^2},&\hat m_g(S)>0,\\[5pt]
+ 1,&\hat m_g(S)\leq0,
+ \end{cases}
+\end{equation}
+where $\hat m_g(S)$ and $\hat v_g(S)$ are computed from the estimated moments. Nearby competitors can lead to small disparity errors, and distant low-cost hypotheses can lead to large errors. We estimate moments separately by disparity-offset stratum to characterize these ambiguities and combine the resulting scores. Section~\ref{sec:length} examines their statistical differences.
+
+For local competition, we use symmetric, geometrically spaced offsets $\delta_j$ from the reference disparity $d_0(p)$ to sample both sides at several distances. Each offset defines a stratum, with greater weight assigned to smaller absolute offsets to emphasize fine disparity discrimination. The local score is
+\begin{equation}\label{eq:localcriterion}
+ R_L(S)=\sum_{j=1}^{J}w_j\hat R_{L,j}(S),\qquad
+ w_j\geq0,\quad \sum_jw_j=1.
+\end{equation}
+Here, $\hat R_{L,j}(S)$ is the empirical score for offset $\delta_j$. Uniform sampling of distant disparities may include many easily distinguishable alternatives. To capture ambiguities at different distances, we group competitors by absolute offset and use hard mining within each interval. We construct a reference descriptor of length $K_{\mathrm{ref}}$ with comparison subset $S_{\mathrm{ref}}$ using the local criterion and the search procedure in Section~\ref{sec:search}. Let $\mathcal D_b(p)$ denote the valid disparities in interval $b$. We select the competitor with the smallest margin under the reference descriptor for each nonempty interval,
+\begin{equation}
+ d_b^*(p)=\underset{d\in\mathcal D_b(p)}{\arg\min}\ C_{S_{\mathrm{ref}}}(p,d).
+\end{equation}
+Ties are resolved in favor of the smaller disparity. Each interval defines a stratum comprising the mined competitors at eligible locations. We estimate the moments within each distant stratum and average the resulting scores with equal weights for the $B$ intervals, irrespective of their widths,
+\begin{equation}
+ R_F(S)=\frac{1}{B}\sum_{b=1}^{B}\hat R_{F,b}(S).
+\end{equation}
+We combine the local and distant scores into the selection criterion
+\begin{equation}\label{eq:jointcriterion}
+ J(S)=(1-\lambda)R_L(S)+\lambda R_F(S).
+\end{equation}
+We determine the mixture weight $\lambda$ from the performance of the reference descriptor on the training observations. Let $L$ be the weighted average frequency of nonpositive margins across the local strata and $F$ the arithmetic mean of these frequencies across the distant strata. The local average uses the weights $w_j$. We set
+\begin{equation}\label{eq:mixingweight}
+ \lambda=\frac{F}{L+F},\qquad L+F>0.
+\end{equation}
+This weighting emphasizes the competition type with the higher frequency of nonpositive margins. We denote the resulting selection method by Proposed.
+
+To examine the use of joint moments beyond Cantelli, we compare the moment-based hinge bound with the empirical pairwise hinge using the same competitors and weights as Proposed. The former bounds the expected hinge loss using the first two moments of the normalized margin, and the latter evaluates the loss directly. We also consider the full-disparity hinge, based on the margin between the best correct and incorrect hypotheses, and direct WTA error minimization. All criteria share the candidate set and forward search (Supplementary Section~\ref{S-sec:criteria}).
+
+\subsection{Comparison selection procedure}\label{sec:search}
+For a prescribed number of comparisons $K$, we seek the subset that minimizes the selection criterion,
+\begin{equation}
+ S_K^*=\arg\min_{\substack{S\subseteq\mathcal E\\ |S|=K}}\mathcal Q(S),
+\end{equation}
+where $\mathcal Q=R_L$ for the reference descriptor and $\mathcal Q=J$ for the final descriptor. We use forward greedy search to approximate the solution. Starting with $S_0=\varnothing$, at each step we select
+\begin{equation}
+ e_t^*=\arg\min_{e\in\mathcal E\setminus S_t}\mathcal Q(S_t\cup\{e\})
+\end{equation}
+and set $S_{t+1}=S_t\cup\{e_t^*\}$. Ties are resolved in favor of the smallest candidate index. The mean and variance of each candidate extension are computed incrementally as
+\begin{equation}
+\begin{aligned}
+ \hat m_g(S_t\cup\{e\})&=\hat m_g(S_t)+\hat\mu_{g,e},\\
+ \hat v_g(S_t\cup\{e\})&=\hat v_g(S_t)+\hat\Sigma_{g,ee}
+ +2\sum_{i\in S_t}\hat\Sigma_{g,ie}.
+\end{aligned}
+\end{equation}
+The estimated mean vectors and covariance matrices remain fixed throughout each search. Successive additions produce a sequence of nested subsets,
+\begin{equation}
+ \varnothing=S_0\subset S_1\subset\cdots\subset S_K\subset\cdots\subset S_M=\mathcal E.
+\end{equation}
+A descriptor of length $K$ is formed from the first $K$ comparisons in this sequence.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/selection_framework.pdf}
+\caption{Covariance-aware comparison selection. The reference descriptor is fitted using local competitors and scored against both local and mined distant competitors to set the mixture weight. The resulting ordered sequence is fixed for inference.}\label{fig:pipeline}
+\end{figure}
+Figure~\ref{fig:pipeline} summarizes the selection procedure. During training, the reference descriptor is used to mine distant competitors and determine the mixture weight. The final search orders the comparisons using the estimated joint statistics and the mixture weight. At inference, the selected prefix is fixed, and matching uses the Hamming distance with equal weight for each bit.
+
+
+\section{Experiments}\label{sec:experiments}
+\subsection{Experimental setup}\label{sec:protocol}
+\paragraph{Datasets and metrics}
+We evaluate on Middlebury and KITTI 2015~\cite{scharstein2014,middleburyv3,middlebury2014web,menze2015}. We define two evaluation sets, M1 and M2, from Middlebury. M1 contains the 15 official quarter-resolution training pairs, grouped into 12 scene families by imaging variants. We use leave-one-family-out evaluation. M2 contains 13 additional Middlebury 2014 pairs, downsampled by four using bilinear interpolation for RGB images and nearest-neighbor sampling for ground truth, with disparity values scaled by $1/4$. We evaluate M2 using the fixed sequence learned from all 15 M1 pairs. For KITTI, we use five-fold cross-validation on the 200 labeled pairs (160 training and 40 evaluation pairs per fold).
+
+For Middlebury, we report Bad3 (percentage of absolute disparity errors greater than three pixels) and mean endpoint error (EPE) in pixels, weighting the M1 families or M2 scenes equally. KITTI D1-all is the percentage of valid pixels with absolute errors exceeding both three pixels and $5\%$ of ground-truth disparity. We use the official C++ scorer and pool outlier and valid-pixel counts.
+
+\paragraph{Stereo matching settings}
+To reduce the computational cost of moment estimation and comparison selection, we uniformly sample 136 of the $\binom{49}{2}=1176$ unordered pixel pairs in a $7\times7$ window without replacement. Sensitivity to pool composition is assessed using four additional random draws of the same size (Supplementary Section~\ref{S-sec:candidatesampling}). Unless otherwise stated, we aggregate Hamming distances over a $9\times9$ window and use WTA over legal integer disparities in $[0,255]$, resolving ties in favor of smaller disparities. All methods share the inference and evaluation support within each dataset (Supplementary Section~\ref{S-sec:implementation}).
+
+\paragraph{Comparison selection settings}
+For each training pair, we uniformly draw 512 interior locations (training anchors) without replacement before filtering for validity and support. Local offsets are $\pm1$, $\pm2$ and $\pm4$, with unnormalized weights 1, 0.8 and 0.5 for each sign, respectively. Distant absolute offset intervals are $[9,16]$, $[17,32]$ and $[33,255]$. Hard mining uses a 64-comparison reference descriptor. For each training split, we estimate the moments and mixture weight, keeping them and the reference descriptor and competitors fixed during final selection. Supplementary Section~\ref{S-sec:sensitivity} reports parameter sensitivity.
+
+\paragraph{Compared methods}
+Random uses prefixes of 20 uniformly random permutations. GACT adapts the genetic search in~\cite{ahlberg2019,ahlberg2021} to the shared candidate set, training anchors and WTA framework; we average five runs per split and length. Center48 uses all 48 center-to-neighbor comparisons of a conventional $7\times7$ Census descriptor. Full136 uses the entire shared candidate set. Implementation details are given in Supplementary Section~\ref{S-sec:implementation}.
+
+We evaluate Proposed, Random and GACT at $K=8,16,24,32,48,64,96$, and Proposed additionally at every prefix from $K=1$ to 136. Shading for Random and GACT denotes the standard deviation of dataset scores across runs. Pointwise 95\% paired bootstrap intervals use 10,000 resamples of M1 families or M2 and KITTI scenes, conditional on the fitted subsets. The supplement gives aggregation and resampling details.
+
+\subsection{Statistical analysis and effect of the number of comparisons}\label{sec:length}
+We examine the joint statistics of the 136 candidate margin contributions and their evolution along the selection path. Figures~\ref{fig:margin_correlations}--\ref{fig:mean_variance_path} use the moments and fixed sequence obtained by fitting Proposed on all 15 M1 pairs (Section~\ref{sec:protocol}). We also examine how the joint training score and test error vary with descriptor length under the M1, M2 and KITTI evaluation protocols.
+
+The comparison-level margin contributions $Z_e$ (Eq.~\eqref{eq:comparison_margin}) are strongly correlated in this fit (Fig.~\ref{fig:margin_correlations}). Within each stratum, the correlation is computed as $\hat\rho_{g,ij}=\hat\Sigma_{g,ij}/\sqrt{\hat\Sigma_{g,ii}\hat\Sigma_{g,jj}}$. All off-diagonal correlations are positive, with mean values across strata of 0.690 for local competition and 0.638 for distant competition. Under the common ordering, several strongly correlated blocks appear in similar positions in the two matrices. Lower correlations are more prevalent in the distant strata, although the two distributions overlap. The margin contributions therefore tend to vary together, and their dependence enters the margin variance through the cross-covariance terms in Eq.~\eqref{eq:margin_variance}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/margin_correlations.pdf}
+\caption{Correlations of comparison-level margin contributions for (a) local offset $+1$ and (b) distant absolute offsets $[17,32]$, using the hierarchical clustering order from (a) for both matrices. Panel (c) averages the off-diagonal correlation densities equally across the six local or three distant strata.}\label{fig:margin_correlations}
+\end{figure}
+
+The relative contributions of individual variances and cross-covariances change markedly with descriptor length (Fig.~\ref{fig:margin_variance}). Both contributions are normalized by $(81K)^2$. The individual variance sum contains $K$ terms, whereas the cross-covariance contribution contains $K(K-1)/2$ pairs. As $K$ increases, the normalized individual variance decreases rapidly, while cross-covariances account for an increasing share of the total, reaching $97.70\%$ for local and $97.52\%$ for distant competition at $K=64$. The normalized margin variance of longer descriptors in this fit is therefore dominated by the statistical dependence among comparison-level margin contributions. The total normalized variance initially decreases in both groups, then levels off for local competition and increases for distant competition.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/margin_variance_decomposition.pdf}
+\caption{Individual variance and cross-covariance contributions along the selected path, each divided by $(81K)^2$. Panels (a) and (b) average the within-stratum quantities using the local weights of Eq.~\eqref{eq:localcriterion} and equal weights across distant intervals, respectively.}\label{fig:margin_variance}
+\end{figure}
+
+The joint evolution of the mean and variance explains why a reduction in normalized margin variance does not always yield a lower Cantelli score (Fig.~\ref{fig:mean_variance_path}). Normalizing the estimated mean by $81K$ and the variance by $(81K)^2$ leaves the score unchanged. For local offset $+1$, the normalized mean and variance both decrease from $K=16$ to $136$, but the squared mean decreases proportionally faster than the variance, and the score rises from 0.58823 to 0.62271. In the distant interval $[33,255]$, the normalized mean decreases while the variance increases, raising the score from 0.51025 to 0.58184. The two trajectories illustrate distinct ways in which adding comparisons can increase the stratum score, as described in Section~\ref{sec:margin}. Each greedy step minimizes the weighted joint criterion $J$ (Eq.~\eqref{eq:jointcriterion}) over the candidate extensions.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/mean_variance_trajectory.pdf}
+\caption{Mean--variance paths for (a) local offset $+1$ and (b) distant absolute offsets $[33,255]$, with separate axis ranges. Gray contours indicate equal Cantelli scores. Color encodes $K$ on a square-root scale. Open and filled markers denote $K=1$ and $K=136$, and arrows indicate increasing $K$.}\label{fig:mean_variance_path}
+\end{figure}
+
+Across all five test metrics, intermediate descriptor lengths yield lower errors than Full136 (Fig.~\ref{fig:lengthcurve}). Errors decrease rapidly at short lengths and generally rise toward the Full136 values after reaching a minimum. The lowest observed Bad3 is $22.537\%$ at $K=72$ on M1 and $20.851\%$ at $K=37$ on M2, while KITTI D1-all reaches $15.780\%$ at $K=46$. On both Middlebury sets, the EPE minima occur at shorter lengths than the Bad3 minima: $K=34$ on M1 and $K=30$ on M2, with reductions of 0.588 and 0.529 pixels relative to Full136, respectively. The nonmonotonic error curves are consistent with the analysis in Section~\ref{sec:margin}: adding comparisons changes the joint margin statistics and can increase the pairwise risk bound. The paired comparisons with Full136 (Fig.~\ref{fig:lengthcurve}(g)--(i)) show that on KITTI, all six tested lengths from 16 to 96 have pointwise 95\% confidence intervals above zero. On M2, the intervals exclude zero in favor of Proposed at $K=32$ and 96; on M1, they include zero at all seven tested lengths. Supplementary Section~\ref{S-sec:lengthdetails} reports the variation across scenes.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.9\linewidth]{figures/length_metrics.pdf}
+\par\smallskip\includegraphics[width=.9\linewidth]{figures/length_full136_paired.pdf}
+\caption{Matching performance and joint training score over descriptor length. In panels (a)--(e), the upper plots show all lengths ($K=1$ to $136$), and the lower plots focus on $K=16$ to $136$. Dashed lines denote Full136. Panel (f) shows the joint training scores for the three evaluation protocols and an enlarged view near the M1 and M2 minima. Open circles denote minima in panels (a)--(f). Panels (g)--(i) show Full136 minus Proposed for the seven tested sparse lengths, with pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed.}\label{fig:lengthcurve}
+\end{figure}
+
+We compute the joint training score of each prefix using the estimated training moments and mixture weight of the corresponding fit. In Fig.~\ref{fig:lengthcurve}(f), we average the 12 M1 training splits equally, use the single all-M1 fit for M2, and average the five KITTI training folds in proportion to the valid evaluation pixel counts of the respective folds. The joint training score initially decreases and then increases, reaching its minimum at $K=12$, $11$ and $15$ for M1, M2 and KITTI, respectively. These minima occur at shorter descriptor lengths than those of the corresponding test error curves.
+
+\subsection{Comparison with existing methods}\label{sec:references}
+The benefit of comparison selection over random sampling is most pronounced for short descriptors (Fig.~\ref{fig:matching_baselines}). Proposed yields lower errors than the Random mean on all five metrics at all seven descriptor lengths, with the largest reductions in Bad3 and D1-all occurring at $K=8$: 1.084, 1.701 and 2.676 percentage points on M1, M2 and KITTI, respectively. Compared with GACT, Proposed achieves lower mean errors in most cases. At $K=8$, GACT achieves lower Bad3 on M1 and lower EPE on M2. Run-to-run variation for Random and GACT generally decreases with descriptor length.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/selection_comparison.pdf}
+\caption{Matching errors at the seven tested lengths. Shading indicates mean $\pm$ one run-to-run standard deviation of the dataset score, across 20 runs for Random and five for GACT. The diamond shows Center48.}\label{fig:matching_baselines}
+\end{figure}
+
+\input{tables/baselines48.tex}
+
+At $K=48$ (Table~\ref{tab:baselines48}), Proposed reduces Bad3 on M1 and M2 by 0.295 and 0.405 percentage points relative to GACT, respectively, and reduces EPE by 0.451 and 0.195 pixels. On KITTI, D1-all decreases by 0.331 percentage points. The largest reduction relative to Center48 is also observed on KITTI, where D1-all decreases by 3.406 percentage points at the same descriptor length. The comparisons with Random and GACT evaluate different selection strategies within the shared candidate set, while Center48 provides a conventional center-based reference. The gains on M2 are obtained with the fixed comparison sequence learned on M1, indicating that the selected comparisons can be transferred to a separate set of scenes. Supplementary Section~\ref{S-sec:quantitative} reports paired comparisons across evaluation units.
+
+\subsection{Evaluation with different disparity estimation methods}\label{sec:backendtransfer}
+We evaluate the comparison subsets selected in the WTA experiments using semi-global matching (SGM)~\cite{hirschmuller2008} and sequential tree-reweighted message passing (TRW-S)~\cite{kolmogorov2006}. We normalize the aggregated Hamming cost by $81K$ to place the unary costs on a common scale across descriptor lengths. SGM uses eight path directions, and TRW-S uses an eight-neighbor grid with 40 iterations. The pairwise terms use penalties $P_1$ and $P_2$ for neighboring disparity differences of one and greater than one, respectively. For each training split and estimator, we select a penalty pair from six preset candidates by evaluating Full136 on two training-side scenes. We use the selected pair for all comparison subsets and descriptor lengths within that split and estimator.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.9\linewidth]{figures/backend_sgm.pdf}
+\par\smallskip\includegraphics[width=.9\linewidth]{figures/sgm_full136_paired.pdf}
+\caption{Matching errors under SGM (a)--(e) and paired error reductions relative to Full136 (f)--(h). Shading gives pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed. Corresponding panels in Fig.~\ref{fig:backendtrws} use the same vertical scales.}\label{fig:backendsgm}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.9\linewidth]{figures/backend_trws.pdf}
+\par\smallskip\includegraphics[width=.9\linewidth]{figures/trws_full136_paired.pdf}
+\caption{Matching errors under TRW-S (a)--(e) and paired error reductions relative to Full136 (f)--(h). Shading gives pointwise paired 95\% bootstrap confidence intervals. Positive differences indicate lower error for Proposed.}\label{fig:backendtrws}
+\end{figure}
+\input{tables/backends48.tex}
+
+Under SGM (Fig.~\ref{fig:backendsgm}), Proposed yields lower Bad3 or D1-all than Full136 on all three datasets at the tested lengths from 16 to 96, and on M2 also at $K=8$. On M1, EPE decreases at all seven lengths; on M2, it decreases at $K=16$, 24 and 32. Under TRW-S (Fig.~\ref{fig:backendtrws}), Proposed reduces Bad3 or D1-all at all seven lengths on M2 and KITTI and at $K=48$, 64 and 96 on M1. EPE decreases at all seven lengths on M1 and at the tested lengths from 16 to 96 on M2. The paired differences in panels (f)--(h) of Figs.~\ref{fig:backendsgm} and~\ref{fig:backendtrws} further characterize these gains. On KITTI, the intervals lie above zero at the six tested lengths from 16 to 96 under SGM and at all seven lengths under TRW-S. On M2, this holds at the six tested lengths from 16 to 96 under TRW-S. The Bad3 intervals under SGM on both Middlebury sets and under TRW-S on M1 include zero at all seven lengths.
+
+At $K=48$, the selected descriptor retains an advantage over Full136 in the outlier rate on all three datasets under both spatial estimators (Table~\ref{tab:backends48}). On KITTI, the reduction in D1-all decreases from 0.665 percentage points under WTA to approximately 0.125 percentage points under SGM and TRW-S. Spatial regularization may resolve some ambiguities in the unary matching costs, reducing the additional benefit of comparison selection. The change in improvement depends on the dataset and estimator: on M2, the Bad3 reduction under TRW-S (0.580 percentage points) is slightly larger than under WTA (0.556 percentage points). On M2 under SGM, Bad3 decreases by 0.328 percentage points, while EPE increases by 0.104 pixels. The improvements thus extend beyond WTA, with different effects on the frequency and magnitude of disparity errors. Supplementary Section~\ref{S-sec:backendstats} provides additional paired estimates.
+
+\subsection{Ablation study}\label{sec:ablations}
+We compare four selection variants (Table~\ref{tab:ablation_design}). Uniform sampling, Proposed and Diagonal covariance use the same mixture weight, estimated from the reference descriptor and its mined distant competitors. Proposed and Diagonal covariance also use the same competitors. Local only uses local competitors.
+\input{tables/ablation_design.tex}
+\input{tables/ablations64.tex}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/ablation_metrics.pdf}
+\caption{Matching errors for the four selectors under WTA.}\label{fig:ablationmetrics}
+\end{figure}
+
+\paragraph{Effect of covariance modeling}
+Diagonal covariance sets the off-diagonal entries to zero while retaining the means, observations, weights and search procedure. Proposed achieves lower errors on all five metrics at all seven lengths, with paired 95\% confidence intervals above zero (Figs.~\ref{fig:ablationmetrics} and~\ref{fig:budgetpaired}). At $K=64$, full covariance reduces EPE by 0.451 pixels on M1 and 0.424 pixels on M2, and D1-all by 1.464 percentage points on KITTI (Table~\ref{tab:ablations64}). This advantage persisted across four additional random 136-comparison candidate sets: Proposed outperformed Diagonal covariance and the 20-permutation Random mean at every tested length, and the corresponding Full136 for all five dataset--metric pairs at $K=24$--$96$ in each set (Supplementary Section~\ref{S-sec:candidatesampling}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/ablation_paired.pdf}
+\caption{Paired error differences under WTA. Positive values indicate lower error for Proposed. Shading gives pointwise paired 95\% bootstrap confidence intervals over evaluation units.}\label{fig:budgetpaired}
+\end{figure}
+
+\paragraph{Effect of competing disparity sampling}
+Both distant competitor sampling strategies reduce errors relative to Local only on all five metrics at every tested length (Fig.~\ref{fig:ablationmetrics}), showing the value of including distant competitors in the selection criterion. At the same mixture weight, hard mining yields lower D1-all than uniform sampling at all seven lengths, with all corresponding pointwise paired confidence intervals above zero (Uniform sampling minus Proposed; Fig.~\ref{fig:budgetpaired}). Hard mining also reduces EPE on both Middlebury sets at all seven lengths, although several of the paired intervals include zero. The effect on Bad3 is more variable: uniform sampling achieves lower Bad3 on M1 at $K=48$, 64 and 96 and on M2 at $K=16$. At $K=64$ on M1, hard mining reduces EPE by 0.146 pixels relative to uniform sampling, while Bad3 increases by 0.066 percentage points (Table~\ref{tab:ablations64}). In contrast to the consistent gains from cross-covariance modeling, the gains from hard mining depend more strongly on the dataset and error metric.
+
+\paragraph{Disparity maps and matching costs}
+The scene-level results reflect the different effects of covariance modeling and competitor sampling (Figs.~\ref{fig:m1qual} and~\ref{fig:kittiqual}, $K=64$). Relative to Uniform sampling, Proposed reduces full-scene Bad3 in Playroom but increases it in Playtable and, to a lesser extent, in Motorcycle. Proposed yields lower Bad3 than Diagonal covariance in all three scenes. The crops reveal errors around fine structures such as the chair slats in Playroom and the basket in Playtable.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/qualitative_m1.pdf}
+\caption{Middlebury disparity crops at $K=64$. Each column uses one disparity scale. Red marks Bad3 outliers, light gray marks unavailable ground truth and blue-gray marks pixels outside evaluation support with available ground truth. Percentages denote full-scene Bad3. The three Playroom pixels are used in Fig.~\ref{fig:realpixel}.}\label{fig:m1qual}
+\end{figure}
+In both KITTI examples, Proposed yields lower full-scene D1-all than Uniform sampling and Diagonal covariance. In the first crop, errors persist on the foreground vehicle and along its boundary for all three selectors. The second crop contains fewer outliers and large areas without ground-truth annotations.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/qualitative_kitti.pdf}
+\caption{KITTI disparity crops at $K=64$ on a common scale within each column. Red marks D1 outliers. Light gray in the ground truth and blue tint in the predictions mark unlabeled pixels. Percentages denote full-scene D1-all.}\label{fig:kittiqual}
+\end{figure}
+
+The cost profiles at three selected Playroom pixels illustrate how comparison selection changes the relative costs of competing disparities (Fig.~\ref{fig:realpixel}). At $p_1$, incorporating cross-covariances during selection changes the relative depths of two cost basins. The cost for Proposed attains its minimum at disparity 13, near the ground truth, whereas Diagonal covariance favors disparity 26. At $p_2$, both selectors use full covariance, and hard mining shifts the minimum from disparity 8 with Uniform sampling to disparity 16 with Proposed, closer to the ground truth of 14.4. Here, changing the sampling of distant competitors during training alters the ordering of two nearby disparity candidates. At $p_3$, Uniform sampling selects disparity 20, close to the ground truth of 22.3, while Proposed and Diagonal covariance both select disparity 171. These examples show that selecting different comparisons can favor either a near-reference minimum or an erroneous distant minimum, depending on the cost profile at the pixel. Supplementary Fig.~\ref{S-fig:pixelfull} shows the full disparity range for $p_1$ and $p_2$.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/playroom_pixel_costs.pdf}
+\caption{Matching costs at three Playroom pixels. The aggregated Hamming cost is divided by $81K$ with $K=64$. Markers and labels give the minimizing disparities over the full legal range. Dashed vertical lines give ground truth. Panels (a) and (b) display disparities 0--40, and panel (c) displays the full legal range.}\label{fig:realpixel}
+\end{figure}
+
+
+The length-averaged benefit of full covariance in outlier rate is smaller after spatial regularization (Supplementary Section~\ref{S-sec:backendstats}). Among pixels classified as inliers only by Proposed under WTA according to Bad3 or D1-all, 77.1--91.5\% become inliers with both selectors under SGM or TRW-S, whereas only 0.4--1.4\% become inliers only with Diagonal covariance. Spatial regularization thus removes the difference between the selectors at many pixels where full covariance improved WTA matching.
+
+\section{Discussion and conclusion}\label{sec:conclusion}
+The statistical analysis in Section~\ref{sec:margin} provides a moment-based interpretation of why a sparse Census descriptor can outperform its full counterpart. Adding comparisons changes both the expected margin and its variance. A sufficiently large increase in margin variance can raise the Cantelli bound even when the expected margin increases. The variance decomposition in Fig.~\ref{fig:margin_variance} and the consistent improvements over Diagonal covariance under WTA show the importance of accounting for cross-covariances during selection. The relevant quantity is the joint margin of the selected comparisons, so the usefulness of an individual comparison depends on the subset to which it is added.
+
+With common sampled competitors and weights, minimizing the moment-based hinge bound yields lower length-averaged primary errors than minimizing the empirical pairwise hinge on all three datasets. Under trapezoidal averaging over $K=8$--96, the moment-based hinge bound ranks first on M1 and M2, direct WTA error ranks first on KITTI, and Cantelli ranks second on all three (Supplementary Section~\ref{S-sec:criteriaresults}). These results support the use of joint margin statistics beyond the Cantelli formulation.
+
+The choice of training competitors determines which disparity ambiguities are represented in these statistics. Including distant competitors improves on local-only selection, while the benefit of hard mining over uniform sampling varies across datasets and metrics. The relative costs of the distant competitors mined with the reference descriptor may change during selection, motivating further study of competitor updates. As shown in Section~\ref{sec:ablations}, spatial regularization resolves many errors that distinguish the full- and diagonal-covariance selectors under WTA. This motivates adapting the selection criterion to the downstream disparity estimator.
+
+The nested selection path provides descriptors of different lengths from a single search. A common length can be chosen on a validation set according to the desired balance between matching accuracy and comparison budget. The retrospective scene-wise minima in Supplementary Section~\ref{S-sec:lengthdetails} indicate a potential benefit from adapting descriptor length to individual scenes, particularly on Middlebury. Developing a length selection rule from observable image characteristics is a natural extension of this approach. Further work could also investigate the effect of candidate set size and window geometry on the joint margin statistics.
+
+In summary, we have formulated Census comparison selection in terms of the joint statistics of disparity margins and developed a forward selector using moments estimated from local and distant competitors. Experiments on Middlebury and KITTI show that accounting for cross-covariances improves matching accuracy at fixed sparse descriptor lengths under WTA. The selected subsets retain the conventional Hamming-based matching cost and achieve lower outlier rates than Full136 at several lengths under SGM and TRW-S.
+
+\section*{Acknowledgements}
+The author thanks the Middlebury and KITTI benchmark teams for making their stereo datasets publicly available, and Kaggle for providing free computational resources.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Hu Yujue:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The Middlebury and KITTI datasets are publicly available from their respective benchmark websites. The source code, selected comparison patterns, experimental configurations, evaluation results, and plotting scripts are available at \url{https://github.com/ShallowsRoaming/sparse-census}.
+
+\section*{Supplementary material}
+Supplementary material accompanies this article and provides additional implementation details, sensitivity analyses, comparisons of selection criteria, and further experimental results.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the author used ChatGPT (OpenAI) to assist with manuscript drafting, organization, and revision, and Codex (OpenAI) to assist with code generation. The author reviewed and edited the generated content and takes full responsibility for the content of the published article.
+
+\FloatBarrier
+\bibliographystyle{elsarticle-num}
+\begingroup
+\setstretch{1.25}
+\setlength{\bibsep}{2pt plus .5pt}
+\bibliography{references}
+\endgroup
+\end{document}

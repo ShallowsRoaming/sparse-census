@@ -1,0 +1,49 @@
+% Unified experiment results, 2026-11-03. Original derivation retained.
+\documentclass[preprint,12pt,numbers]{elsarticle}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{xcolor,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{setspace,url,microtype,enumitem,placeins}
+\usepackage[a4paper,margin=25mm]{geometry}
+\setlength{\emergencystretch}{2em}
+\doublespacing
+\usepackage[font={normalsize,stretch=1.25},skip=6pt]{caption}
+\newenvironment{inlinefigure}{%
+  \par\addvspace{\intextsep}\noindent\begin{minipage}{\linewidth}\centering
+}{%
+  \end{minipage}\par\addvspace{\intextsep}%
+}
+\usepackage{xr}
+\externaldocument[S-]{supplement}
+\AtBeginDocument{\typeout{LAYOUT-NORMAL-BASELINE=\the\baselineskip}\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\journal{Signal Processing}
+\biboptions{sort&compress}
+\providecommand{\href}[2]{#2}
+\definecolor{pendingred}{RGB}{152,56,32}
+\definecolor{methodblue}{RGB}{39,79,111}
+\newcommand{\Rhat}{\widehat{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\pv}[1]{\textcolor{methodblue}{#1}}
+\newcommand{\na}{\textemdash}

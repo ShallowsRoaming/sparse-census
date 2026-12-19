@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Comparison selection variants. All variants share the candidate set, data splits and matching settings.}\label{tab:ablation_design}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Variant & Local competitors & Distant competitors & Covariance \\
+\midrule
+Local only & Fixed offsets & None & Full \\
+Uniform sampling & Fixed offsets & Uniform sampling & Full \\
+Proposed & Fixed offsets & Hard mining & Full \\
+Diagonal covariance & Fixed offsets & Hard mining & Diagonal \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "records": 38600,
+  "scenes": 200,
+  "folds": 5,
+  "actual_png_roundtrips": 200,
+  "raw_changed_records": 553,
+  "png_changed_records": 0,
+  "final_changed_records": 553,
+  "original_merged_sha256": "df4544e90fd7532ea2adb9d67e1dcce028fead28d3c1f04b3e67cc02b7339d21",
+  "reevaluated_merged_sha256": "a7a5fc72005f01d599553553325056ac6fdfc793a2c878c42c2dcb59a99f22b0",
+  "official_provenance": {
+    "official_url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/devkit_scene_flow.zip",
+    "zip_sha256": "7d2f202630a8470981329b2695c7173e5ec1c9dd07341512114996a2d47def9f",
+    "official_cpp_sha256": "e9cec53018ce97b98b770966f3e011183b998c8b8ad2a43fcb36cf7eaac83117",
+    "unchanged_function_sha256": "778eb3b288c4e284171bda49f84a3803ba7cbce2d0c9bbc0acd6cc410bc85645",
+    "adapter_sha256": "fe62f29ab35892d3efb8a9b0c2cd1fff443be6e9e252ef441d05def446505201",
+    "scope": "Unmodified disparityErrorsOutlier and original DisparityImage/IntegerImage headers; custom in-memory adapter. D1-all only, no foreground/background claims. Not the server executable or leaderboard.",
+    "modes": [
+      "raw float disparities (valid zero retained)",
+      "official PNG serialization semantics (valid zero becomes 1/256), then official background interpolation"
+    ],
+    "png_roundtrip": "Actual official PNG write/read checked against in-memory PNG semantics at C K64 for every scene."
+  },
+  "aggregation": "Official C++ per-image D1-all error/valid counts, pooled in double precision. GACT seeds averaged within scene as in original design. Original Python records untouched.",
+  "scope": "Official unmodified scoring function with original headers and separate adapter; not full evaluation-server binary or hidden-test leaderboard. Zero-filled object map affects only unused fg/bg partitions."
+}

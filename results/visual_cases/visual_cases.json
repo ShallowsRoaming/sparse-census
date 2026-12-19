@@ -1,0 +1,122 @@
+{
+  "scenes": [
+    {
+      "scene": "Playroom",
+      "dataset": "M1",
+      "roi": [
+        77,
+        259,
+        210,
+        120
+      ],
+      "upper_disparity": 73.54876708984375,
+      "error_pct": {
+        "B": 25.893753067069017,
+        "C": 25.25983110062916,
+        "D": 26.084552226234337
+      }
+    },
+    {
+      "scene": "Motorcycle",
+      "dataset": "M1",
+      "roi": [
+        35,
+        133,
+        210,
+        120
+      ],
+      "upper_disparity": 62.877349853515625,
+      "error_pct": {
+        "B": 11.926633117430352,
+        "C": 11.999771255206953,
+        "D": 12.582167537502107
+      }
+    },
+    {
+      "scene": "Playtable",
+      "dataset": "M1",
+      "roi": [
+        49,
+        203,
+        210,
+        120
+      ],
+      "upper_disparity": 66.43829345703125,
+      "error_pct": {
+        "B": 33.959586378367504,
+        "C": 35.627798018122895,
+        "D": 36.52424170565029
+      }
+    },
+    {
+      "scene": "000000_10",
+      "dataset": "KITTI",
+      "roi": [
+        149,
+        165,
+        360,
+        161
+      ],
+      "upper_disparity": 64.0859375,
+      "error_pct": {
+        "B": 25.68474290531048,
+        "C": 23.72239393087946,
+        "D": 26.579376229277887
+      }
+    },
+    {
+      "scene": "000088_10",
+      "dataset": "KITTI",
+      "roi": [
+        298,
+        161,
+        385,
+        161
+      ],
+      "upper_disparity": 73.19140625,
+      "error_pct": {
+        "B": 9.666337194238391,
+        "C": 9.138541556709242,
+        "D": 10.078977419942998
+      }
+    }
+  ],
+  "pixels": [
+    {
+      "label": "A",
+      "x": 334,
+      "y": 202,
+      "condition": "C correct; D wrong",
+      "gt": 11.813018798828125,
+      "predictions": {
+        "B_uniform_far_full": 12,
+        "C_ruleM_full": 13,
+        "D_ruleM_diag": 26
+      }
+    },
+    {
+      "label": "B",
+      "x": 395,
+      "y": 212,
+      "condition": "C correct; B wrong",
+      "gt": 14.39208984375,
+      "predictions": {
+        "B_uniform_far_full": 8,
+        "C_ruleM_full": 16,
+        "D_ruleM_diag": 16
+      }
+    },
+    {
+      "label": "C",
+      "x": 302,
+      "y": 256,
+      "condition": "B correct; C wrong",
+      "gt": 22.25506591796875,
+      "predictions": {
+        "B_uniform_far_full": 20,
+        "C_ruleM_full": 171,
+        "D_ruleM_diag": 171
+      }
+    }
+  ]
+}

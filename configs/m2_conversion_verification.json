@@ -1,0 +1,643 @@
+{
+  "datasets": "Middlebury 2014 additional perfect pairs, default im0/im1 and left disparity",
+  "scope": "Conversion and input provenance check; matching not rerun",
+  "manuscript_protocol_section": "5.1",
+  "scale_factor": 0.25,
+  "rgb": "Pillow bilinear on pre-grayscale RGB with floor W/4 and H/4",
+  "ground_truth": "floor nearest source index y*H//h_Q, x*W//w_Q then multiply disparity by 0.25",
+  "conversion_manifest_legacy_disparity_text": "nearest (no cross-boundary interpolation), values divided by scale",
+  "conversion_manifest_text_conflict": "The text says divided by scale, but scale_factor is 0.25 and all 13 PFM values match multiplication by 0.25. Manuscript scaling is correct.",
+  "legacy_conversion_manifest_sha256": "a18725056ff3d48c67d564e597f14eace762542aa2a443561c335521e8622f0c",
+  "frozen_config_sha256": "b4a28ffeff6dc32b358ab1d6c4a414e0f839294ca6247bd5aa8adca14f8fb8f7",
+  "formal_shard_certificate_config_sha256": "b4a28ffeff6dc32b358ab1d6c4a414e0f839294ca6247bd5aa8adca14f8fb8f7",
+  "m2_scene_count": 13,
+  "raw_files_verified": 39,
+  "quarter_files_verified": 39,
+  "quarter_files_recreated_byte_identically": 13,
+  "all_output_pixels_match": true,
+  "m1_training_and_m2_evaluation_scene_lists_disjoint": true,
+  "five_candidate_sampling_M2_jobs": [
+    {
+      "candidate_sha256": "c15fcd7ed481afe2d58df2c8e285cf7bdf055acfd304312df447baca861baf48",
+      "fit_scenes": 15,
+      "evaluation_scenes": 13,
+      "freeze_sha256": "4f414d9d5e59bc4c2ac4ecb16055db997c8b046f9640f1ea5fdd6db80ca67d4e"
+    },
+    {
+      "candidate_sha256": "27c6c2d39e0efdc026c6f0206028b4062a62eded2a7bde23cd2ee6b16665eb27",
+      "fit_scenes": 15,
+      "evaluation_scenes": 13,
+      "freeze_sha256": "1faf1ce08327eddf0857f435e7bfae348a8cf631f1261b5cd37197ba316b8d2d"
+    },
+    {
+      "candidate_sha256": "ebcfc84a51176f5d3526dfb088dc7dc41d8c0868134c29ddfe278ce3f226ff96",
+      "fit_scenes": 15,
+      "evaluation_scenes": 13,
+      "freeze_sha256": "3c91230dbfe820a72ce02a703f5230402990d2167b41cdeb32e522ff9524947d"
+    },
+    {
+      "candidate_sha256": "273e98924501a0391fa9354b4cec9e1304e96ea8dc5e30d161e694803d4cd558",
+      "fit_scenes": 15,
+      "evaluation_scenes": 13,
+      "freeze_sha256": "396502a7004a29c5060964592a15724d68ab4496c5c0749d48670663c6380e16"
+    },
+    {
+      "candidate_sha256": "42cf46c298363e3a416c57e2a809445e5a5b71a265af7a9e2dc5d8fa7684ee4f",
+      "fit_scenes": 15,
+      "evaluation_scenes": 13,
+      "freeze_sha256": "43a5a745793ec5fb5b94ef2127721ff925f803b3312b8195dac8de0694440a88"
+    }
+  ],
+  "python_packages": {
+    "Pillow": "13.0.0",
+    "numpy": "1.26.4"
+  },
+  "scenes": [
+    {
+      "scene": "Backpack",
+      "source_hw": [
+        2016,
+        2940
+      ],
+      "quarter_hw": [
+        504,
+        735
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2016,
+            2940
+          ],
+          "source_sha256": "fd00169921e7787121da1de060baeff1364e115d8489fb21700f26c368016352",
+          "quarter_sha256": "16f8b7391090cca85b2c23e7dea476ae59e9bba916dc72a9a3be7351a63c2819",
+          "recreated_file_sha256": "bc32b26f1b32f214c476842f3f3111b3cd7e96adc558638af803fa464c1e9c59",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2016,
+            2940
+          ],
+          "source_sha256": "19ce5314686f1af7e84db27e69e6f43bb77507c42b33cb5a5205ebcab01be114",
+          "quarter_sha256": "9789031414eb37a0c39dd8e260d6574fbc04ac71c178d654d58e907ec2ac3d45",
+          "recreated_file_sha256": "1e605ec7733b494533ec221725ef62e0ca62230d09427a525fe45bca406dfc92",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5786938,
+          "output_finite": 361669,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "c33fe2efd9570dc16e87baa9cde28291957956512ec81f20a623a5debb5f18bc",
+          "quarter_sha256": "800bbd4a9bf2342f82ac62c8e1c01a452c9988bf4804c8a80033d33b54013dba",
+          "recreated_file_sha256": "800bbd4a9bf2342f82ac62c8e1c01a452c9988bf4804c8a80033d33b54013dba",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Bicycle1",
+      "source_hw": [
+        2008,
+        2988
+      ],
+      "quarter_hw": [
+        502,
+        747
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2008,
+            2988
+          ],
+          "source_sha256": "7eaf9f6a9d8c93d28f9b084cd20cc13de4f41b171e3c37e33547f55f6d0b191b",
+          "quarter_sha256": "b3bf495b9ff187c3659b56477f051e698abf30723a6f73bbe16b45c8a723dca4",
+          "recreated_file_sha256": "b1cb3168c39ef5d6691b6a85f54469d910ebed543c5bf9ffb4286f30b7a0cbec",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2008,
+            2988
+          ],
+          "source_sha256": "a5944ac036f4fd1910f9501267c12b84fcca9255ee81f3c48e812bae23d8cbe3",
+          "quarter_sha256": "78e35097ae841a57374fa66454c2226d2f3903e77aae1d28aa9d15df0eb0a71f",
+          "recreated_file_sha256": "9b0d27bb136f63b51d759b246208a141b329159017522fcc504910c632e184cf",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5856704,
+          "output_finite": 366074,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "1e3fb1029de218f70ba8bec40dd33fe74d7c587042d6792a929635cdb5616612",
+          "quarter_sha256": "4a52bdc69f305a1be6243df661f45b5747303554508d3a5403669caea5ed0bed",
+          "recreated_file_sha256": "4a52bdc69f305a1be6243df661f45b5747303554508d3a5403669caea5ed0bed",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Cable",
+      "source_hw": [
+        1984,
+        2796
+      ],
+      "quarter_hw": [
+        496,
+        699
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1984,
+            2796
+          ],
+          "source_sha256": "3d84c5a1e50bf35925fd86820440de08993d569b71b36c16a633992a8dc4f706",
+          "quarter_sha256": "6c2759596e75d88a408e007ba86bfbffd2dc16d1d81db498434df335985b7afd",
+          "recreated_file_sha256": "6bbfd652b4eabaa845d9b7b6af64076ddcf10577861eb5a2912a41c3e8f7c6d0",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1984,
+            2796
+          ],
+          "source_sha256": "8d258f5e14a46246f20833c8b3a04ce2142c9b76b7e24c8039a1e76a4e5c2348",
+          "quarter_sha256": "c23598a595a9fd62a3664acde2c9108d14b3d2476c87d4e2e284c6750cf522c0",
+          "recreated_file_sha256": "77f9412834ddacc335eadea58a3baf59e661b156c072f3e30df9b32b9acf587e",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5438079,
+          "output_finite": 339911,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "105905120b62f0b954b0bfa87680a6577b2fab8603120657a540cf2fe25009c7",
+          "quarter_sha256": "c5aa9e66f07e0b22a9ecb591499dc82576771c3910891ece9f0bd2f8d0e51aef",
+          "recreated_file_sha256": "c5aa9e66f07e0b22a9ecb591499dc82576771c3910891ece9f0bd2f8d0e51aef",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Classroom1",
+      "source_hw": [
+        1920,
+        3000
+      ],
+      "quarter_hw": [
+        480,
+        750
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1920,
+            3000
+          ],
+          "source_sha256": "153d11f8d14d2483380c6328827c2191066f1a55e0905e31bbec4e24bb5502f6",
+          "quarter_sha256": "05f0a00e621600649c165383fd4c9b373f05cf8c0525e34b2cf6d35c4abfab9d",
+          "recreated_file_sha256": "3a99a2bc7c78a12340dd59c4bd3569bc16b8b48280cd8a695fa59a8161f1f604",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1920,
+            3000
+          ],
+          "source_sha256": "d5aa7aa9d273a4d415f327792664e958f902058341dbaa5b7b11adf487c0e623",
+          "quarter_sha256": "e429033dd36cf3e722bef0761e26215f74881b55dc50d20ef267eef145650cc4",
+          "recreated_file_sha256": "9e42e24c853d47135dfaf7593e13e974d55e9523402c30c7e825c8b054875e89",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5672088,
+          "output_finite": 354544,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "2287889d9dc5f947c27e0f544f847525075d43cb21a247accd10a23b698b36d2",
+          "quarter_sha256": "5f3967c88cf6efba02478ef4bd8cd982847e2d890b794bd38364ca08ce972362",
+          "recreated_file_sha256": "5f3967c88cf6efba02478ef4bd8cd982847e2d890b794bd38364ca08ce972362",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Couch",
+      "source_hw": [
+        1992,
+        2300
+      ],
+      "quarter_hw": [
+        498,
+        575
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1992,
+            2300
+          ],
+          "source_sha256": "843b32e3f30d4d1dbfcd745099df2c3fa942fed75bedabc9d32a3b3d1c3e0432",
+          "quarter_sha256": "10136e3427c212735910dd9bf249e3ac382c6e29882b101071bcaadd503b2679",
+          "recreated_file_sha256": "431b8ef6e327f9162aa1a3ae87f288e0b764759e9cb0d0a6a1a229a18ef73c43",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1992,
+            2300
+          ],
+          "source_sha256": "4d9ab4224e250278de16e0e47b950fcfa8371ce97c3e6bc03b475c2619bd8a96",
+          "quarter_sha256": "2e41c7df7508ef1866e5d40aae8d73c1c0144435cd95711ffff314c21674cdb2",
+          "recreated_file_sha256": "cf04d71333e913524eb2836938d919fe1be5eade3d04731eb9e462feb8a8e164",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 4486715,
+          "output_finite": 280398,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "47185f6f9bc0eec7fa1f8afcdc862630a72d745addebfd1bca27ed90aec635e0",
+          "quarter_sha256": "42939c6ac2a3e789b2d0f47dd5cbd0d6b6d17c2377f5ee5f3f76b4a3f377e9c0",
+          "recreated_file_sha256": "42939c6ac2a3e789b2d0f47dd5cbd0d6b6d17c2377f5ee5f3f76b4a3f377e9c0",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Flowers",
+      "source_hw": [
+        1980,
+        2880
+      ],
+      "quarter_hw": [
+        495,
+        720
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1980,
+            2880
+          ],
+          "source_sha256": "d9d7eebeeb16394a1e6c82a8310a86cfb8f207275a9237b168d258c76381c564",
+          "quarter_sha256": "b10bee066b75989d30d36fb078b7326ca1e2ab57952905ba421931a79f246c40",
+          "recreated_file_sha256": "7fd6e5f55f550a8083d801b519b4efc69ccfaaca6deef426bef0373797912bec",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1980,
+            2880
+          ],
+          "source_sha256": "cb709f07ed365520e7bb78c0cc7734e61dedcabd7d39ac65836072e950ca9eea",
+          "quarter_sha256": "91e7174a19ffb37ac247f494bc6ab40168fbbbe95eecbbf4b17c0f547a100220",
+          "recreated_file_sha256": "ddbf5641156357484e5f95f74141aa37aa8495f5d1a981cec492ddd1c8a12508",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5575342,
+          "output_finite": 348418,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "709b8bb0e9d5bbb8466ea1a30fc58ead6463035d0e2fd337d5a92dc6d121f2b0",
+          "quarter_sha256": "b7d757dd73945742ade137203dc1309ec6c205b5caa1abcc1f1bbd7fd8629349",
+          "recreated_file_sha256": "b7d757dd73945742ade137203dc1309ec6c205b5caa1abcc1f1bbd7fd8629349",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Mask",
+      "source_hw": [
+        2008,
+        2792
+      ],
+      "quarter_hw": [
+        502,
+        698
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2008,
+            2792
+          ],
+          "source_sha256": "2008f0d202bda02825e2a54b9d2161ea1567e2f126cb8db4a4f9ab8bd2da4430",
+          "quarter_sha256": "3433d35eb0192d5cd7247e502ead282d1a4b7518b9ee5197b9c206d3c99da524",
+          "recreated_file_sha256": "718d88407ff9f0886225bde6171748ce9629aed0ed91f57c03a9cb70cc0bec4e",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2008,
+            2792
+          ],
+          "source_sha256": "7cfe86f3d3192782e72306748da4c3a725a676ed3e73b517aa2a2cc5d49308a8",
+          "quarter_sha256": "177398c45cd1a5e701a3f117c7616e3f5575ffc645e3ca1f94719437e7d73d4e",
+          "recreated_file_sha256": "5fec94f1e85c80270ca03e0f08e5ea585f9cd14423a05881f0ba1874bf93045a",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5355284,
+          "output_finite": 334734,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "c36f44838a08ed1718391d6e9bd8335243a88b56415c6ec85fdacd2ddee88ade",
+          "quarter_sha256": "d57c7babff23934678b7d39a79aed493c0dfc5330a0bfabfb94fba953e967b3c",
+          "recreated_file_sha256": "d57c7babff23934678b7d39a79aed493c0dfc5330a0bfabfb94fba953e967b3c",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Shopvac",
+      "source_hw": [
+        1996,
+        2356
+      ],
+      "quarter_hw": [
+        499,
+        589
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1996,
+            2356
+          ],
+          "source_sha256": "7290a612b829c2c9961a9bf0ee62a16d5e745c28f1acb1f2492c80b96f667c7c",
+          "quarter_sha256": "6bd412bf5748d56345462e20f78e8a3419e37d6067b9b47ac8e597ec0630aa1c",
+          "recreated_file_sha256": "38b9f30d0e54d609e61746c1f6e482c63a4d075345fcf7c0e77402dd56c8aea3",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1996,
+            2356
+          ],
+          "source_sha256": "61b5b36e2432c15dae61668cf113723b68d70c1253d45ca88db5d3a03fc4a314",
+          "quarter_sha256": "6a026ee912849a4af7210402ea6373dcfe7795476852f535beaa02733b3dfd4f",
+          "recreated_file_sha256": "e8a3766825bfbac9e354adb33ca784a8c8f4546a8376ec0ffba127a9590ead57",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 3901719,
+          "output_finite": 243767,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "4d6cbffbf98b892d5c8f2220ed8a51f3bab8b8e779992942ffb5360603799654",
+          "quarter_sha256": "570fb4849a674be55f1d7cb0d68ddbb4862e00a05ce15b93d67f2648462b22e7",
+          "recreated_file_sha256": "570fb4849a674be55f1d7cb0d68ddbb4862e00a05ce15b93d67f2648462b22e7",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Sticks",
+      "source_hw": [
+        2008,
+        2864
+      ],
+      "quarter_hw": [
+        502,
+        716
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2008,
+            2864
+          ],
+          "source_sha256": "ef16f4b1d8b54c35b86bdd3191a3910cfc1d1faa5aad3073b46dbce566c87206",
+          "quarter_sha256": "00766e888ccfbf48b3d8abf422ebd06e9c7472021e00bb86ea52d3076ecff357",
+          "recreated_file_sha256": "7bf746384dedfeec283a1540fce1b7ec238ffdf98fcee238ec6f4bec8aea783c",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2008,
+            2864
+          ],
+          "source_sha256": "5c738a52b77e9b5c36959a44bd51c1cc0874c6eaf85683f726c69f31641e2ab7",
+          "quarter_sha256": "fbc272c62a8b906de9bf3f1989fca51ac904a453f3a9ed39bf046af7df4383db",
+          "recreated_file_sha256": "52374d89750ec7045facf5cd9d44bc3d1871c6f29bee2785d8f060404cab22b5",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5694677,
+          "output_finite": 355997,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "498b11a6a5d235146e96aff737fd9254fb46d0578906ba4324a65979791725fc",
+          "quarter_sha256": "e4fe6dda94bc3cccadd6fe37dac06cd4d8338273033ab66c21d476738a59cbbf",
+          "recreated_file_sha256": "e4fe6dda94bc3cccadd6fe37dac06cd4d8338273033ab66c21d476738a59cbbf",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Storage",
+      "source_hw": [
+        1980,
+        2772
+      ],
+      "quarter_hw": [
+        495,
+        693
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            1980,
+            2772
+          ],
+          "source_sha256": "84ea5cda5af9ce5e520ce38a8397f17e30061487f740a620ff7e20b0a5dda55a",
+          "quarter_sha256": "db0cb0eac42f3affe421ed01648f6f5e05c288822da67b0a10f6e11b901af4e5",
+          "recreated_file_sha256": "2977be17d4d7ef1e41a28c680e2e9540eb143b9d31d495cc7d995cf43d22eb7c",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            1980,
+            2772
+          ],
+          "source_sha256": "00bad3495b13e0f30462ce7856399bdd60ef072c5419d6245dbdb9760c6291ee",
+          "quarter_sha256": "b283dd061fe5babdd4366483c43735794096486c565edc8ce5ab689881a75e8f",
+          "recreated_file_sha256": "956860a529f8306c11c9646f7e28b01f6c20f08e44f2a41ebe6d323d8d508f63",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5077736,
+          "output_finite": 317368,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "c3bba482a5063e6df2cac29c161308cefb71bd4c3074ef3ace176f249d050a5d",
+          "quarter_sha256": "e46622a582988b90aa31b50b30930497170dfa04ec567152108abf26e111fc22",
+          "recreated_file_sha256": "e46622a582988b90aa31b50b30930497170dfa04ec567152108abf26e111fc22",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Sword1",
+      "source_hw": [
+        2020,
+        2912
+      ],
+      "quarter_hw": [
+        505,
+        728
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2020,
+            2912
+          ],
+          "source_sha256": "7d258af9e4850bbb715d58fad680a3306fa64ef6aa3ba62aa3053f9c117aec1d",
+          "quarter_sha256": "02ecdcf4c04e3c93a5b0a52caec3431b9899efd384465bae99955294716d45ec",
+          "recreated_file_sha256": "9f5d7f0f747baaecd2cb20ec881a4c226cdad7a3e2b0b7ce2f0455ebeaf6abba",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2020,
+            2912
+          ],
+          "source_sha256": "6abb2736a7260b11352fda377aeffdc19b112ec1f52220783ada91ccbca09a70",
+          "quarter_sha256": "d3f78b5be8b83ddb38eb6b9ed8e1ea9fee3b3fe123a81f4619eec9bdf013be38",
+          "recreated_file_sha256": "9f85f262870ba1408a5fcae668578fcf5b0de1692d49b822ac83286dc744055c",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5803074,
+          "output_finite": 362531,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "c8ae718713a61da000912e6186864b043a0e0153211ab0dd6873030ed02cff7d",
+          "quarter_sha256": "da0f0d799b7143f9eb5686d97e0c1e3fdd821b0a470877ea7f513b5d8fed70ee",
+          "recreated_file_sha256": "da0f0d799b7143f9eb5686d97e0c1e3fdd821b0a470877ea7f513b5d8fed70ee",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Sword2",
+      "source_hw": [
+        2000,
+        2856
+      ],
+      "quarter_hw": [
+        500,
+        714
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2000,
+            2856
+          ],
+          "source_sha256": "19b43032b0550d586a5c37411ab1c0e3f522f48284a2e4f2eb57be4c58c32285",
+          "quarter_sha256": "c945d7d066c3200970942aa65be932520c0662df0dada97d88a41f820aed8dec",
+          "recreated_file_sha256": "b1c6ca1123e5ddb729f7ae93400c069399beeeabe3524de499be791a04999f31",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2000,
+            2856
+          ],
+          "source_sha256": "25bc2d58caf19c9b3a336625dec6b32029382b5493458daa140b71ad736eed7c",
+          "quarter_sha256": "aa074e34a05dd20c21d96135363e06e1d33d3a299b891e9d2231d423f9ba6a0c",
+          "recreated_file_sha256": "a9cd4a3dc32969204bb42b7626bfc6481ab9ae9a969f234db9986fdac5eb02db",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5441986,
+          "output_finite": 340239,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "33071dca57098584ea8b3b69f5179805c84f03e1f29e90ca2f449fb7f9345c97",
+          "quarter_sha256": "ea11b53146ce99ad21ce5c5da2ce955ce36b129d12a0b1b362b8e7e50526ede0",
+          "recreated_file_sha256": "ea11b53146ce99ad21ce5c5da2ce955ce36b129d12a0b1b362b8e7e50526ede0",
+          "recreated_file_bytes_match": true
+        }
+      }
+    },
+    {
+      "scene": "Umbrella",
+      "source_hw": [
+        2016,
+        2960
+      ],
+      "quarter_hw": [
+        504,
+        740
+      ],
+      "files": {
+        "left": {
+          "source_shape": [
+            2016,
+            2960
+          ],
+          "source_sha256": "b9534d24c35bb7e4f26e12a1edc5e706ad4017beeb748138b76a8314dd2b1a4f",
+          "quarter_sha256": "e7fb1beb35a8190eb30ea7df91a0f46a597d2e4acd6bdcd2d6a9df5cd2e5d1e4",
+          "recreated_file_sha256": "338a2f8f39aa03cba2bd8d9f68066a2e3b3a964331953f8ae12f3e2a04d07da5",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "right": {
+          "source_shape": [
+            2016,
+            2960
+          ],
+          "source_sha256": "a43ceca87eb31d7aef5f116b4ed1f4eed49da6169fe82d8312d1a12669e0f5b4",
+          "quarter_sha256": "bedce894ede8a63b18089e2f03234b8646b8bfce9f16e24497283a754e4011da",
+          "recreated_file_sha256": "8f25569a91eb725f5cf3dae734f08abfcf336b761856e6efbac4a6061844add2",
+          "recreated_file_bytes_match": false,
+          "png_non_idat_and_decompressed_scanline_bytes_match": true
+        },
+        "gt": {
+          "source_finite": 5671104,
+          "output_finite": 354557,
+          "source_pfm_scale": -0.003922,
+          "output_pfm_scale": -1.0,
+          "source_sha256": "8c9406ca8d9af92432c82220bd7805148c82d5dcfa7fa0b97b2314c453640353",
+          "quarter_sha256": "58ab6d463318cb83aa109aaf95725498917bc5cbd32f78289b637b3ab41c714a",
+          "recreated_file_sha256": "58ab6d463318cb83aa109aaf95725498917bc5cbd32f78289b637b3ab41c714a",
+          "recreated_file_bytes_match": true
+        }
+      }
+    }
+  ],
+  "png_qa": "26/26 non-IDAT chunks and uncompressed IDAT filter/scanline bytes match exactly; encoded file differences are confined to compressed IDAT chunks."
+}

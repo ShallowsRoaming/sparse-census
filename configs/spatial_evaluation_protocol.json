@@ -1,0 +1,38 @@
+{
+  "version": "20261113-formal-core-v1",
+  "status": "FROZEN_BEFORE_HELDOUT_EVALUATION",
+  "methods": [
+    "C_ruleM_full",
+    "D_ruleM_diag"
+  ],
+  "budgets": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "reference": "Full136",
+  "backends": [
+    "SGM",
+    "TRWS"
+  ],
+  "scenes": 228,
+  "predictions": 6840,
+  "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+  "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+  "parameter_rule": "Use the previously selected Full136 training-side parameters per split/backend unchanged for every method and budget",
+  "unary": "Original 9x9 Census sum / (81*K), float32, 256 labels, original geometry-only domain, invalid cost 10000",
+  "pairwise": "8-neighbor equal edge weights; 0 if equal, P1 if disparity difference 1, P2 otherwise",
+  "TRWS_stopping": "TRW-S exactly 40 iterations for calibration and formal evaluation, zero initial messages. No score-dependent early termination; save primal, lower bound, gap and actual iterations.",
+  "postprocessing": "Integer labels; no added postprocessing; original geometry and fixed scoring support",
+  "KITTI_scoring": "Original official C++ counts with real PNG roundtrip, GT>0 support; save PNG and support hashes",
+  "Middlebury_scoring": "Unchanged engine.metrics fixed support; M1 family-equal and M2 scene-equal aggregation",
+  "soft_stop_seconds": 36000,
+  "hard_stop_seconds": 37800,
+  "physical_sharding": "SGM one original split per job; TRW-S at most four whole scenes per job. No image cropping. Recovery requires identical logical job, release, masks and parameters.",
+  "resume": "Save every prediction, metrics and hash immediately; verified output reused only under matching identity",
+  "scope": "Core C/D and Full136 only; original WTA reused later in analysis. A/B planned separately."
+}

@@ -1,0 +1,506 @@
+{
+  "M1/1": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 4,
+        "p1": 0.06,
+        "p2": 0.24,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "e9a372b64d522ba5f84882e728656fe064e9a6d8f910f5673b43811f7b28a01f",
+    "original_freeze_sha256": "198c23f61450349c277424a02978ae595a8e7a5047837d533bdf9776627f8774",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "ArtL",
+      "Playroom"
+    ]
+  },
+  "M1/2": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 4,
+        "p1": 0.06,
+        "p2": 0.24,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "65f4adf8860ab1a3325844f827f7386a57e07f2ec5570de1d3ff9250d95d7d3b",
+    "original_freeze_sha256": "7af3c60a9975253efef32e89b8117967e3636c26f5c79639d4039210b2cd89b6",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playroom"
+    ]
+  },
+  "M1/3": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 4,
+        "p1": 0.06,
+        "p2": 0.24,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "4c6536351b3a313391e1c5d020cfc50539b096eab6a0e2892a70b50908ae36ca",
+    "original_freeze_sha256": "c1eaa2920ce726e05e46a5a7ef2a979cd3d2dddc7a1dc74e7093c15f85e4ebcd",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playroom"
+    ]
+  },
+  "M1/4": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "8d3cd63b2bd733dadfbe7377734d4bfc5100c0bdc58bab516f423d79488624a7",
+    "original_freeze_sha256": "18c584f79f8160e174158bc1941435fcdc6837d4f9e2e74b949f8d4670095dc1",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playtable"
+    ]
+  },
+  "M1/5": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "7dacb823f58d3fde87c11f855e2a782d27b5caa1d44580aaec6d8e96bba6d513",
+    "original_freeze_sha256": "baed707a40c7c12ad7a5cb5cae000bbb49a0ce79e7ec305250fd9eed6fd061d3",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playtable"
+    ]
+  },
+  "M1/6": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 4,
+        "p1": 0.06,
+        "p2": 0.24,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "db26579485e0f3deed8cbffec7db1414bdcf3634a372ad51520837daea3a5c42",
+    "original_freeze_sha256": "a13422ca27faa366becf6c15ac01a055d9f3b11443dc60e3aa76a1533e6a0ea2",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playroom"
+    ]
+  },
+  "M1/7": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "bf483c7831b890868a9e4c3da6c5b40baff0270292ce507c8ef9a2c30fc2f3ef",
+    "original_freeze_sha256": "72fadc86d10a6fc61d287b5f31b375cfb0667401da3bef8215de945d0603c249",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M1/8": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "0743807ade94d9e528f2b786f4084b2d532d0e5057c1cbf79d03b62ceaf27acd",
+    "original_freeze_sha256": "f872b789ad79d188216853194635038c79979b388b20cb963092fe096ccc637f",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M1/9": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "b16ac6c1f48bc3ec1701cc67ba7e80196f4d545aeb40c9ac07ede9eb8c2e95ba",
+    "original_freeze_sha256": "6ec5beea42837ed21320c2fd19169a15b2f39ed497c5239dedbd1e7faa0ebbfd",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M1/10": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "22bd7f7b0389710470cfeeea932899fd94c918d4da7b84e01928e54a5116e8ee",
+    "original_freeze_sha256": "2750f71a929f186eda482ee9d561906e1d5a34f7d029710912144de2a8d65f95",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M1/11": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "d8ec1e9674ebf3d1d97fa229d42215091e65390d710732baf1f265c4c2dd26b0",
+    "original_freeze_sha256": "4cdff6daf0efd299c0abcc576aa6b57b76f587adebaf8dbdf767b8da90d44227",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M1/12": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 2,
+        "p1": 0.03,
+        "p2": 0.12,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "31e2fc7001a0a49da96f13634a8ea748b61de39dec311a48a4d485f4626c15cb",
+    "original_freeze_sha256": "0e39243024876d5b5a4f06e33d4cb014177dd188cfe9613bd706faef1c8cca97",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Pipes"
+    ]
+  },
+  "M2/M1_all": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 4,
+        "p1": 0.06,
+        "p2": 0.24,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "c12da5c58a7d5dc1f2e8fd280bc8963d88c90f2d01f353ea6ee52aa90ffbe3d4",
+    "original_freeze_sha256": "41028b328c983286616dee961c0a0fd384388308201ba713f54866b7ccc43a73",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "Adirondack",
+      "Playroom"
+    ]
+  },
+  "KITTI/0": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 3,
+        "p1": 0.03,
+        "p2": 0.36,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "d350944bab4b64a619d34277e8a3e040b6637fd8f8f9a536cc1e1b91577c185f",
+    "original_freeze_sha256": "5114808972afebc92c93d326980461d4c58b45f895bac276080a8686d72b6926",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "000000_10",
+      "000101_10"
+    ]
+  },
+  "KITTI/1": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 3,
+        "p1": 0.03,
+        "p2": 0.36,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "e22e3a41b607460d3c2b10f80718155db49014378649feaffe92ec0371adbd9c",
+    "original_freeze_sha256": "7a1eff02e6595bae49adbabd5cceb77689f7c49e1134af36dbd7f21f13f43bc0",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "000001_10",
+      "000100_10"
+    ]
+  },
+  "KITTI/2": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 3,
+        "p1": 0.03,
+        "p2": 0.36,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "57af7807236de8fa64b7e0c9d8134903a9149666d5a4f46fba776d11fad2becf",
+    "original_freeze_sha256": "5e10b125b04a57fd29cbb6d1f3722cde395b9ce95139d0e20b57362d13a6ba7b",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "000000_10",
+      "000100_10"
+    ]
+  },
+  "KITTI/3": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 3,
+        "p1": 0.03,
+        "p2": 0.36,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "b0a342dd502cc74c7e82c9f2fe07c3668469bfe13d8fc2d0742aa5f9ebfcc119",
+    "original_freeze_sha256": "c4c2956d4102558ca44243bb23b6e6f1988d27562ef2e1dd06b307e56060452d",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "000000_10",
+      "000100_10"
+    ]
+  },
+  "KITTI/4": {
+    "selected": {
+      "SGM": {
+        "candidate": 5,
+        "p1": 0.06,
+        "p2": 0.72,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      },
+      "TRWS": {
+        "candidate": 3,
+        "p1": 0.03,
+        "p2": 0.36,
+        "diagonal": true,
+        "maxiter": 40,
+        "eps": -1.0
+      }
+    },
+    "certificate_sha256": "f51b3346067b10798645f8069331d06ccb772faabce3c0cd7932d6703ac667e5",
+    "original_freeze_sha256": "12224ec595de7dfc8cc62a3a69d4690a0f2d878f0052e01d8510a7c5cffecaa7",
+    "calibration_protocol_sha256": "881650103b9cfc6d91b3a75583e99d34eb3b2813555863757dad5dfcf76df863",
+    "calibration_code_sha256": "3c38fdfcd6e465560fb40692ff8c01f19367e5d8913951660d338afe2cfa4ea3",
+    "training_scenes": [
+      "000000_10",
+      "000100_10"
+    ]
+  }
+}

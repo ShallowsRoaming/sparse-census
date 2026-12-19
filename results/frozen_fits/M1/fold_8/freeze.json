@@ -1,0 +1,469 @@
+{
+  "artifact_hashes": {
+    "masks.json": "607efc1031341c7471ec07624cc4572618f0cf441f84c8d40ea2d7d31492a73d",
+    "mining.json": "2bb8c9ed00d33df3376398aa5a1f36843cbc8e0aa15e450e6ab7901fd916585a",
+    "paths.json": "0c9dbeca6ee1f0acfac7b1ccdcf2ec65e792918c8125e8c1a2849e4f735019f8",
+    "training_moments.npz": "4d8be4f64eb8eb6aaa580d84e51e2382bf6f8b86523ffe0e357960a5155e51a5"
+  },
+  "config_sha256": "afc6df76bcf61d11e02a0e19da475d2c79cf46b2fc6ac1ef6197ab2d79097c54",
+  "coverage": [
+    {
+      "local_valid": 499,
+      "sampled": 512,
+      "scene": "Adirondack"
+    },
+    {
+      "local_valid": 443,
+      "sampled": 512,
+      "scene": "ArtL"
+    },
+    {
+      "local_valid": 469,
+      "sampled": 512,
+      "scene": "Jadeplant"
+    },
+    {
+      "local_valid": 485,
+      "sampled": 512,
+      "scene": "Motorcycle"
+    },
+    {
+      "local_valid": 482,
+      "sampled": 512,
+      "scene": "MotorcycleE"
+    },
+    {
+      "local_valid": 463,
+      "sampled": 512,
+      "scene": "Piano"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "PianoL"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Pipes"
+    },
+    {
+      "local_valid": 439,
+      "sampled": 512,
+      "scene": "Playroom"
+    },
+    {
+      "local_valid": 493,
+      "sampled": 512,
+      "scene": "Recycle"
+    },
+    {
+      "local_valid": 444,
+      "sampled": 512,
+      "scene": "Shelves"
+    },
+    {
+      "local_valid": 458,
+      "sampled": 512,
+      "scene": "Teddy"
+    },
+    {
+      "local_valid": 465,
+      "sampled": 512,
+      "scene": "Vintage"
+    }
+  ],
+  "dataset": "M1",
+  "environment": {
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.15",
+    "scipy": "1.16.3",
+    "thread_settings": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "fit_scene_ids": [
+    "Adirondack",
+    "ArtL",
+    "Jadeplant",
+    "Motorcycle",
+    "MotorcycleE",
+    "Piano",
+    "PianoL",
+    "Pipes",
+    "Playroom",
+    "Recycle",
+    "Shelves",
+    "Teddy",
+    "Vintage"
+  ],
+  "fold_id": "8",
+  "freeze_sha256": "f872b789ad79d188216853194635038c79979b388b20cb963092fe096ccc637f",
+  "frozen_before_test_evaluation": true,
+  "gact": [
+    {
+      "K": 8,
+      "evals": 6000,
+      "fitness": 1.2187073103728396,
+      "seed": 101,
+      "this_call_seconds": 79.44086521300002,
+      "wall_seconds": 79.439966357
+    },
+    {
+      "K": 8,
+      "evals": 6000,
+      "fitness": 1.226668118604748,
+      "seed": 203,
+      "this_call_seconds": 79.57190990999999,
+      "wall_seconds": 79.57098760900004
+    },
+    {
+      "K": 8,
+      "evals": 6000,
+      "fitness": 1.2312651113100852,
+      "seed": 307,
+      "this_call_seconds": 80.02626547400001,
+      "wall_seconds": 80.02536636100001
+    },
+    {
+      "K": 8,
+      "evals": 6000,
+      "fitness": 1.2293410190316134,
+      "seed": 409,
+      "this_call_seconds": 79.708121887,
+      "wall_seconds": 79.707251944
+    },
+    {
+      "K": 8,
+      "evals": 6000,
+      "fitness": 1.2256559723972507,
+      "seed": 503,
+      "this_call_seconds": 79.21943655799998,
+      "wall_seconds": 79.21854704500004
+    },
+    {
+      "K": 16,
+      "evals": 6000,
+      "fitness": 1.219666516409246,
+      "seed": 101,
+      "this_call_seconds": 79.20522445799998,
+      "wall_seconds": 79.20413433499994
+    },
+    {
+      "K": 16,
+      "evals": 6000,
+      "fitness": 1.206566570419772,
+      "seed": 203,
+      "this_call_seconds": 79.075483856,
+      "wall_seconds": 79.07438303599997
+    },
+    {
+      "K": 16,
+      "evals": 6000,
+      "fitness": 1.2025601555171352,
+      "seed": 307,
+      "this_call_seconds": 79.36537374499994,
+      "wall_seconds": 79.36430179799993
+    },
+    {
+      "K": 16,
+      "evals": 6000,
+      "fitness": 1.2140646369351464,
+      "seed": 409,
+      "this_call_seconds": 78.86829651599999,
+      "wall_seconds": 78.86722885299992
+    },
+    {
+      "K": 16,
+      "evals": 6000,
+      "fitness": 1.2083452939790564,
+      "seed": 503,
+      "this_call_seconds": 78.87308537699994,
+      "wall_seconds": 78.8719740439999
+    },
+    {
+      "K": 24,
+      "evals": 6000,
+      "fitness": 1.2117133262466917,
+      "seed": 101,
+      "this_call_seconds": 79.45004101699988,
+      "wall_seconds": 79.44877190399984
+    },
+    {
+      "K": 24,
+      "evals": 6000,
+      "fitness": 1.2142386268944152,
+      "seed": 203,
+      "this_call_seconds": 80.39319467199994,
+      "wall_seconds": 80.39192147500012
+    },
+    {
+      "K": 24,
+      "evals": 6000,
+      "fitness": 1.2143680661223655,
+      "seed": 307,
+      "this_call_seconds": 80.79801239900007,
+      "wall_seconds": 80.79678407400002
+    },
+    {
+      "K": 24,
+      "evals": 6000,
+      "fitness": 1.2111371465195686,
+      "seed": 409,
+      "this_call_seconds": 80.56916208499979,
+      "wall_seconds": 80.567837693
+    },
+    {
+      "K": 24,
+      "evals": 6000,
+      "fitness": 1.2207414531754952,
+      "seed": 503,
+      "this_call_seconds": 79.75074175200007,
+      "wall_seconds": 79.74931483200021
+    },
+    {
+      "K": 32,
+      "evals": 6000,
+      "fitness": 1.2216961190741034,
+      "seed": 101,
+      "this_call_seconds": 80.90717311799995,
+      "wall_seconds": 80.905715289
+    },
+    {
+      "K": 32,
+      "evals": 6000,
+      "fitness": 1.2158174497468153,
+      "seed": 203,
+      "this_call_seconds": 81.57681074700008,
+      "wall_seconds": 81.57539921299986
+    },
+    {
+      "K": 32,
+      "evals": 6000,
+      "fitness": 1.2182158039639772,
+      "seed": 307,
+      "this_call_seconds": 82.16153988699989,
+      "wall_seconds": 82.16010047400005
+    },
+    {
+      "K": 32,
+      "evals": 6000,
+      "fitness": 1.2161751466675912,
+      "seed": 409,
+      "this_call_seconds": 80.53075089200001,
+      "wall_seconds": 80.52933202700001
+    },
+    {
+      "K": 32,
+      "evals": 6000,
+      "fitness": 1.214673907572378,
+      "seed": 503,
+      "this_call_seconds": 79.63490910600012,
+      "wall_seconds": 79.63345695399994
+    },
+    {
+      "K": 48,
+      "evals": 6000,
+      "fitness": 1.2256924910610627,
+      "seed": 101,
+      "this_call_seconds": 79.9281877630001,
+      "wall_seconds": 79.92644720699991
+    },
+    {
+      "K": 48,
+      "evals": 6000,
+      "fitness": 1.2173793376838926,
+      "seed": 203,
+      "this_call_seconds": 79.99896504399999,
+      "wall_seconds": 79.99712984099983
+    },
+    {
+      "K": 48,
+      "evals": 6000,
+      "fitness": 1.2181251006179097,
+      "seed": 307,
+      "this_call_seconds": 79.65284047299997,
+      "wall_seconds": 79.65103529199996
+    },
+    {
+      "K": 48,
+      "evals": 6000,
+      "fitness": 1.2209221841320432,
+      "seed": 409,
+      "this_call_seconds": 79.79220754400012,
+      "wall_seconds": 79.79042966000043
+    },
+    {
+      "K": 48,
+      "evals": 6000,
+      "fitness": 1.2233452964454286,
+      "seed": 503,
+      "this_call_seconds": 79.63972758499995,
+      "wall_seconds": 79.63790998100012
+    },
+    {
+      "K": 64,
+      "evals": 6000,
+      "fitness": 1.2216334228918297,
+      "seed": 101,
+      "this_call_seconds": 80.08829002699986,
+      "wall_seconds": 80.0861529519998
+    },
+    {
+      "K": 64,
+      "evals": 6000,
+      "fitness": 1.226148593706914,
+      "seed": 203,
+      "this_call_seconds": 79.84366634299977,
+      "wall_seconds": 79.84154098199997
+    },
+    {
+      "K": 64,
+      "evals": 6000,
+      "fitness": 1.220574189113269,
+      "seed": 307,
+      "this_call_seconds": 79.50523346,
+      "wall_seconds": 79.5031029060001
+    },
+    {
+      "K": 64,
+      "evals": 6000,
+      "fitness": 1.2236163217833034,
+      "seed": 409,
+      "this_call_seconds": 79.88589057700028,
+      "wall_seconds": 79.88371270900006
+    },
+    {
+      "K": 64,
+      "evals": 6000,
+      "fitness": 1.224307800625174,
+      "seed": 503,
+      "this_call_seconds": 79.96041330900016,
+      "wall_seconds": 79.95826318899981
+    },
+    {
+      "K": 96,
+      "evals": 6000,
+      "fitness": 1.2331949278365735,
+      "seed": 101,
+      "this_call_seconds": 80.39212063700006,
+      "wall_seconds": 80.38930250900012
+    },
+    {
+      "K": 96,
+      "evals": 6000,
+      "fitness": 1.2295115661369422,
+      "seed": 203,
+      "this_call_seconds": 80.394377867,
+      "wall_seconds": 80.39156078900032
+    },
+    {
+      "K": 96,
+      "evals": 6000,
+      "fitness": 1.230100661599752,
+      "seed": 307,
+      "this_call_seconds": 81.53420544699975,
+      "wall_seconds": 81.5313190400002
+    },
+    {
+      "K": 96,
+      "evals": 6000,
+      "fitness": 1.2344890923541745,
+      "seed": 409,
+      "this_call_seconds": 80.64660275300002,
+      "wall_seconds": 80.64375794399984
+    },
+    {
+      "K": 96,
+      "evals": 6000,
+      "fitness": 1.2314564287908278,
+      "seed": 503,
+      "this_call_seconds": 80.71265544700009,
+      "wall_seconds": 80.70983175500032
+    }
+  ],
+  "held_out_scene_ids": [
+    "Playtable",
+    "PlaytableP"
+  ],
+  "identity": "57aff9fe8bdd9f00eb498e64e98defac2289ad13980289fbf98f11e30593f232",
+  "lambda": 0.5633624004652602,
+  "masks_sha256": "65c857d191ec3f91ca7c9c71d177af9b7650c4245d7d2cf1ad4ea164629c3426",
+  "mining_sha256": "f1040f9b787f8fddd7267563cd5441d00f977f329245ef692551a8d188a9bf7f",
+  "path_selection_seconds": 0.08098244900000395,
+  "paths_sha256": "c75fe5e3a56ed709ee678e018b85e2e98d1b3f91f714a2c625fcc79cd3b4d51b",
+  "prep_seconds": 37.801693239,
+  "reference_k": 64,
+  "reference_mask": [
+    77,
+    83,
+    104,
+    93,
+    0,
+    114,
+    13,
+    20,
+    70,
+    113,
+    55,
+    33,
+    116,
+    107,
+    41,
+    35,
+    63,
+    39,
+    90,
+    76,
+    123,
+    15,
+    56,
+    100,
+    32,
+    109,
+    85,
+    31,
+    73,
+    81,
+    125,
+    98,
+    74,
+    44,
+    67,
+    59,
+    57,
+    34,
+    40,
+    105,
+    45,
+    122,
+    79,
+    95,
+    4,
+    89,
+    38,
+    52,
+    64,
+    37,
+    97,
+    130,
+    101,
+    87,
+    1,
+    71,
+    132,
+    66,
+    2,
+    3,
+    102,
+    19,
+    129,
+    103
+  ],
+  "training_dataset": "M1",
+  "training_manifest_sha256": "2a49de7d0b9e3219c4c980f2d331217b42f920b7d06dcb874220bf3aae7ad383"
+}

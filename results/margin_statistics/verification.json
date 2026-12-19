@@ -1,0 +1,182 @@
+{
+  "source_csv_sha256": "ffbd541d40abd893920025f61a11b72e6940ef8bfe9c14c3ee434e5bb04cdcfb",
+  "xy_limits": {
+    "local_+1": [
+      [
+        0.06384439397874857,
+        0.08469657680832043
+      ],
+      [
+        0.006568701999734928,
+        0.012028798326012972
+      ]
+    ],
+    "distant_33_255": [
+      [
+        0.1171867216480282,
+        0.1521633821331271
+      ],
+      [
+        0.014434547996308522,
+        0.027789979744900776
+      ]
+    ]
+  },
+  "colorbar_ticks_K": [
+    1,
+    16,
+    32,
+    64,
+    96,
+    136
+  ],
+  "variants": {
+    "viridis_linear": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.11111111111111105,
+        0.22962962962962963,
+        0.46666666666666656,
+        0.7037037037037039,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    },
+    "viridis_gamma05": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.33333333333333326,
+        0.4791968589521738,
+        0.6831300510639733,
+        0.8388704928078612,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    },
+    "plasma_linear": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.11111111111111105,
+        0.22962962962962963,
+        0.46666666666666656,
+        0.7037037037037039,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    },
+    "plasma_gamma05": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.33333333333333326,
+        0.4791968589521738,
+        0.6831300510639733,
+        0.8388704928078612,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    },
+    "YlGnBu_r_linear": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.11111111111111105,
+        0.22962962962962963,
+        0.46666666666666656,
+        0.7037037037037039,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    },
+    "YlGnBu_r_gamma05": {
+      "relative_colorbar_tick_positions": [
+        0.0,
+        0.33333333333333326,
+        0.4791968589521738,
+        0.6831300510639733,
+        0.8388704928078612,
+        1.0
+      ],
+      "png_size": [
+        3768,
+        1602
+      ],
+      "pdf_drawing_paths": 840,
+      "embedded_fonts": [
+        "BMQQDV+DejaVuSans",
+        "GCWXDV+DejaVuSans-Oblique",
+        "HIQOUK+ArialMT"
+      ]
+    }
+  },
+  "same_limits_and_input_as_previous_figure4": true,
+  "unchanged_recommended_non_figure4_files": 8,
+  "recommended": "YlGnBu_light_to_dark_gamma05",
+  "recommended_export": {
+    "color_at_K1": "#2da2c2",
+    "color_at_K136": "#11246b",
+    "marker_at_K1": "open circle",
+    "marker_at_K136": "filled circle",
+    "relative_colorbar_tick_positions": [
+      0.0,
+      0.33333333333333326,
+      0.4791968589521738,
+      0.6831300510639733,
+      0.8388704928078612,
+      1.0
+    ],
+    "png_size": [
+      3768,
+      1602
+    ],
+    "pdf_drawing_paths": 840,
+    "embedded_fonts": [
+      "BMQQDV+DejaVuSans",
+      "GCWXDV+DejaVuSans-Oblique",
+      "HIQOUK+ArialMT"
+    ]
+  }
+}
