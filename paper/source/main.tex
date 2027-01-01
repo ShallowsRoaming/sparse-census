@@ -200,7 +200,7 @@ Rearranging gives
 \begin{equation}\label{eq:subsetcondition}
  m_S^2(v_T+2c_{ST})>v_S(2m_Sm_T+m_T^2).
 \end{equation}
-For $m_T>0$, Eq.~\eqref{eq:subsetcondition} has a simple interpretation. Adding $T$ raises the bound precisely when the margin variance grows by a larger factor than the squared mean. The additional comparisons can meet this condition through their own variability, through shared fluctuations with $S$, or through both.
+For $m_T>0$ and $v_S>0$, Eq.~\eqref{eq:subsetcondition} implies that adding $T$ raises the bound if and only if the margin variance grows by a larger factor than the squared mean. The additional comparisons can meet this condition through their own variability, through shared fluctuations with $S$, or through both.
 
 For a single candidate $e\in\mathcal E\setminus S$, let
 \begin{equation}
@@ -335,7 +335,7 @@ This shared variation persists as the descriptor grows. The variance in Eq.~\eqr
 
 The effect on descriptor ranking becomes clear if we score the same two subsets twice. Extending the 16-bit prefix to the full 136 bits increases the mean accumulated margin in every stratum. Counting only individual variances favors the full descriptor because their sum grows more slowly than the squared mean. Including cross-covariances reverses this ordering in every stratum. The full variance now grows faster than the squared mean, precisely the condition in Eq.~\eqref{eq:subsetcondition} for the sparse prefix to have the lower bound.
 
-Figure~\ref{fig:mean_variance_path} shows two ways this reversal can arise. Scaling the mean by $1/(81K)$ and the variance by its square preserves the score. Between 16 and 136 bits at offset $+1$, the normalized variance falls, yet the squared normalized mean falls proportionally faster. For offsets $[33,255]$, the variance rises as the mean falls. Both paths lead to a higher Cantelli score. The observed frequency of nonpositive margins measures the mass on one side of zero directly. It rose in seven strata and fell in two, illustrating the distinction between the probability of a nonpositive margin and the two moments that determine the bound.
+Figure~\ref{fig:mean_variance_path} shows two ways this reversal can arise. Scaling the mean by $1/(81K)$ and the variance by its square preserves the score. Between 16 and 136 bits at offset $+1$, the normalized variance falls, yet the squared normalized mean falls proportionally faster. For offsets $[33,255]$, the variance rises as the mean falls. Both paths lead to a higher Cantelli score. From 16 to 136 bits, the empirical frequency of nonpositive margins rose in seven strata and fell at local offsets $-4$ and $-1$ (column \texttt{nonpositive\_fraction} in the repository file \path{results/margin_statistics/path_statistics_proposed.csv}).
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{Figure_06.pdf}
