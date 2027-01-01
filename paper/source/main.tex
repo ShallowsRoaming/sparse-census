@@ -64,7 +64,7 @@
 A sparse Census descriptor can give more accurate stereo matches than the complete set of comparisons from which it was drawn. To explain how this can occur, we examine how each comparison changes the matching cost of a competing disparity relative to that of the reference disparity. When comparisons tend to favor the same competitor at the same locations, their contributions to this cost difference can be strongly correlated. We derive a condition under which this dependence raises the Cantelli upper bound on pairwise matching risk. The decisive quantity is the growth of the margin variance relative to that of the squared mean. In a Middlebury training set, accounting for cross-covariances reversed the ranking of a sparse descriptor and its full counterpart under this bound across all nine groups of competing disparities. We use the joint margin statistics to select comparisons greedily, retaining ordinary Hamming matching at inference. On Middlebury and KITTI 2015, incorporating cross-covariances during selection improved winner-takes-all matching at each of seven sparse descriptor lengths. Across five candidate sets, the selected descriptors also outperformed their respective full sets at all tested lengths from 24 to 96 bits.
 \end{abstract}
 \begin{keyword}
-Census transform \sep Stereo matching \sep Comparison selection \sep Covariance \sep Disparity margin
+Stereo matching \sep Census transform \sep Binary descriptors \sep Covariance \sep Cantelli's inequality
 \end{keyword}
 \end{frontmatter}
 
