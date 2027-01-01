@@ -19,31 +19,26 @@
 \newlabel{fig:sens_lambda}{{S2}{4}}
 \@writefile{toc}{\contentsline {section}{\numberline {S3}Paired comparison with baseline methods}{4}{}\protected@file@percent }
 \newlabel{sec:quantitative}{{S3}{4}}
-\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces Paired differences at $K=48$ (Proposed minus baseline). Negative values favor Proposed. Brackets give 95\% paired bootstrap confidence intervals.}}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces Paired differences at $K=48$ (baseline minus Proposed). Positive values favor Proposed. Brackets give 95\% paired bootstrap confidence intervals.}}{4}{}\protected@file@percent }
 \newlabel{tab:baselinesci}{{S2}{4}}
-\@writefile{toc}{\contentsline {section}{\numberline {S4}Comparison of alternative selection criteria}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S4}Formulations of alternative selection criteria}{4}{}\protected@file@percent }
 \newlabel{sec:criteria}{{S4}{4}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {S4.1}Selection criteria}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Cantelli (Proposed).}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Moment-based hinge bound and empirical pairwise hinge.}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Full-disparity hinge.}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Direct WTA error.}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {S4.2}Experimental results}{5}{}\protected@file@percent }
-\newlabel{sec:criteriaresults}{{S4.2}{5}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S3}{\ignorespaces Bad3 and D1-all for the five selection criteria at the seven measured descriptor lengths. Cantelli is the selection criterion used by Proposed.}}{6}{}\protected@file@percent }
-\newlabel{fig:objective_curves}{{S3}{6}}
-\@writefile{toc}{\contentsline {section}{\numberline {S5}Additional experimental results}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {S5.1}Scene-wise analysis}{6}{}\protected@file@percent }
-\newlabel{sec:lengthdetails}{{S5.1}{6}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S4}{\ignorespaces Bad3 reduction from incorporating cross-covariances in the 12 M1 scene families, ordered by the reduction at $K=64$. Each pair of markers shows the two measured lengths. Positive values favor Proposed.}}{6}{}\protected@file@percent }
-\newlabel{fig:family}{{S4}{6}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {S5.2}Effect of spatial regularization}{7}{}\protected@file@percent }
-\newlabel{sec:backendstats}{{S5.2}{7}}
-\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Paired differences in length-averaged Bad3 or D1-all over $K=8$--96. Positive values indicate lower error for Proposed. Estimates and 95\% paired bootstrap confidence intervals are in percentage points.}}{7}{}\protected@file@percent }
-\newlabel{tab:backendintervals}{{S3}{7}}
-\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Changes in matching outcomes from WTA to spatial estimation. Net error reductions are in percentage points. Among pixels classified as inliers only with Proposed under WTA (Bad3 or D1-all), Shared denotes inliers with both selectors after spatial estimation, and Reversed denotes inliers only with Diagonal covariance.}}{7}{}\protected@file@percent }
-\newlabel{tab:errortransfer}{{S4}{7}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {S5.3}Additional matching cost curves}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S5}Additional experimental results}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S5.1}Scene-wise analysis}{5}{}\protected@file@percent }
+\newlabel{sec:lengthdetails}{{S5.1}{5}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S3}{\ignorespaces Bad3 reduction from incorporating cross-covariances in the 12 M1 scene families, ordered by the reduction at $K=64$. Each pair of markers shows the two measured lengths. Positive values favor Proposed.}}{6}{}\protected@file@percent }
+\newlabel{fig:family}{{S3}{6}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S5.2}Effect of spatial regularization}{6}{}\protected@file@percent }
+\newlabel{sec:backendstats}{{S5.2}{6}}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Changes in matching outcomes from WTA to spatial estimation. Net error reductions are in percentage points. Entries summarize the seven lengths using the weights of main Section\nobreakspace  {}5.2\hbox {}. Among pixels classified as inliers only with Proposed under WTA (Bad3 or D1-all), Shared denotes inliers with both selectors after spatial estimation, and Reversed denotes inliers only with Diagonal covariance.}}{6}{}\protected@file@percent }
+\newlabel{tab:errortransfer}{{S3}{6}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S5.3}Matching cost curves at three Playroom pixels}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {S4}{\ignorespaces Matching costs at three Playroom pixels. The aggregated Hamming cost is divided by $81K$ with $K=64$. Markers and labels give the minimizing disparities over the full legal range. Dashed vertical lines give ground truth. Panels (a) and (b) display disparities 0--40, and panel (c) displays the full legal range.}}{7}{}\protected@file@percent }
+\newlabel{fig:realpixel}{{S4}{7}}
 \@writefile{lof}{\contentsline {figure}{\numberline {S5}{\ignorespaces Full-range cost curves at $p_1$ and $p_2$. Gray shading indicates disparities 0--40. Markers identify the selected minima and dotted lines mark ground truth. Costs are divided by $81K$ at $K=64$.}}{8}{}\protected@file@percent }
 \newlabel{fig:pixelfull}{{S5}{8}}
 \@writefile{toc}{\contentsline {section}{\numberline {S6}Candidate-set sampling sensitivity}{8}{}\protected@file@percent }
@@ -54,8 +49,8 @@
 \bibdata{references}
 \bibcite{ahlberg2021}{{1}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Number of candidate sets (out of five) in which Proposed has lower error than the corresponding Full136 descriptor.}}{9}{}\protected@file@percent }
-\newlabel{tab:candidate_set_consistency}{{S5}{9}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S6}{\ignorespaces Mean paired error decrease across the five candidate sets (the original set and four additional random draws). For each baseline, the decrease is its error minus the Proposed error within the same candidate set. Full136 denotes the complete 136-comparison descriptor corresponding to that set; Random is averaged over 20 permutations. M1 and M2 report Bad3 and EPE, while KITTI reports D1-all. Shading indicates $\pm 1$ standard deviation across candidate sets, not a confidence interval. Positive values favor Proposed.}}{9}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Number of candidate sets (out of five) in which Proposed has lower error than the corresponding Full136 descriptor.}}{9}{}\protected@file@percent }
+\newlabel{tab:candidate_set_consistency}{{S4}{9}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S6}{\ignorespaces Mean paired error decrease across the five candidate sets (the original set and four additional random draws). For each baseline, the decrease is its error minus the Proposed error within the same candidate set. Full136 denotes the complete 136-comparison descriptor corresponding to that set; Random is averaged over 20 permutations. M1 and M2 report Bad3 and EPE, while KITTI reports D1-all. Shading indicates $\pm 1$ standard deviation across candidate sets. Positive values favor Proposed.}}{9}{}\protected@file@percent }
 \newlabel{fig:candidate_set_error_decrease}{{S6}{9}}
 \gdef \@abspage@last{9}

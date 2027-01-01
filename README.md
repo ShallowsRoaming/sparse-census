@@ -13,6 +13,12 @@ Research code and reproducibility materials for the accompanying manuscript and 
 | [figures](figures/) | Figure-generation scripts |
 | [docs](docs/) | [Reproduction guide](docs/reproduction.md), [experiment index](docs/experiment_index.md), and file provenance |
 
+## Reading the revised paper
+
+The archived [evidence notes](docs/manuscript_evidence.md) use earlier numbering. Their Section 5.2, Figures 3-6 correspond to Section 5.3, Figures 4-7 in the current manuscript. The candidate-set analysis is discussed in Section 5.6 and Supplementary Section S6.
+
+Supplementary Table S2 reports baseline minus Proposed. The archived K=48 paired baseline results use Proposed minus baseline. For an estimate d and interval [L, U], the table reports -d and [-U, -L].
+
 ## Getting started
 
 Python 3.12 is recommended. The direct dependencies in the verified environment are recorded in [requirements-verified.txt](requirements-verified.txt). The native accelerated studies also require GCC with OpenMP. See the reproduction guide for optional dependencies.
