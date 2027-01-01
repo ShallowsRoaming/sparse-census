@@ -1,11 +1,17 @@
 # Release verification
 
+## Current figures
+
+The current manuscript (29 pages) and supplement (9 pages) use 12 and 6 figures. All 18 figures were regenerated with the verified Playroom image and compared to the included PDFs at 144 dpi. All rendered pixels matched. The default data-only run covers 17 figures. Figure 8 uses the dataset-level run scores for both the Random and GACT standard deviations.
+
+## Earlier experimental verification
+
 Local release preparation, 19 December 2026. Scientific protocols and prior measurements were retained. Checks used Python 3.12, Windows, GCC/MinGW-w64 and the archived datasets and statistics. The exact versions of the direct Python dependencies in the verification environment are listed in `requirements-verified.txt`.
 
 | Check | Result |
 | --- | --- |
 | Dataset identity | All 684 consumed input files verified; all 13 M2 quarter-resolution conversions checked, including decoded RGB identity and PFM hashes. |
-| Figure regeneration | All 23 figures referenced by the latest 30-page manuscript and 9-page supplement regenerated. All rendered pixels agreed with the original figure PDFs at 144 dpi, and Arial fonts were verified. The five qualitative scenes use 15 archived predictions, checked against the original prediction hashes, full-image evaluation support and error counts. |
+| Figure regeneration | All 23 figures referenced by the previous 30-page manuscript and 9-page supplement regenerated. All rendered pixels agreed with the original figure PDFs at 144 dpi, and Arial fonts were verified. The five qualitative scenes use 15 archived predictions, checked against the original prediction hashes, full-image evaluation support and error counts. |
 | Core WTA tests | 9 passed, including split isolation, small complete runs, checkpoint reuse and evaluation support. |
 | Alternate criterion tests | 6 passed, including full-cost and pairwise objective computations, tie breaking and border extension. |
 | Spatial backend tests | 6 passed, including SGM recurrence, TRW-S checks and cost-volume agreement. |

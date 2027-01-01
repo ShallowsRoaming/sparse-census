@@ -2,8 +2,12 @@
 \usepackage[margin=22mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,array,tabularx,placeins,url,microtype}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{xr}
-\externaldocument[M-]{main}
+% Cross-document labels for this submission snapshot
+\newlabel{M-sec:selection}{{4}{8}}
+\newlabel{M-eq:jointcriterion}{{29}{10}}
+\newlabel{M-eq:mixingweight}{{30}{10}}
+\newlabel{M-sec:criteriaresults}{{5.2}{13}}
+\newlabel{M-tab:baselines48}{{1}{19}}
 \setlength{\emergencystretch}{2em}
 \setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
 \setlength{\intextsep}{9pt plus 2pt minus 2pt}
@@ -35,7 +39,7 @@ For each training pair, 512 initial locations are sampled uniformly without repl
 Random uses 20 permutations with seeds 101 through 120. GACT uses a population of 50, mutation probability 0.25 and 6000 fitness evaluations per search, with five runs per training split and length. Its fitness is the mean absolute disparity error at the training anchors after clipping individual errors at four pixels. The initial population consists of uniformly sampled sets of $K$ distinct comparisons. To generate an offspring, two parents are sampled uniformly with replacement, and each gene is inherited from either parent with equal probability. Mutation replaces one randomly chosen gene by an unused comparison. Duplicate genes are repaired with unused comparisons in descending index order. We retain the best individual in each new population and fill the remaining slots with offspring. The retained individual is not reevaluated. The search returns the best evaluated individual at the evaluation limit. This software adaptation shares the candidate set and training locations with Proposed and scores clipped disparity error at those locations. Ahlberg et al.~\cite{ahlberg2021} searched pixel-pair positions with hardware-accelerated matching, mutated a comparison endpoint, and let a fitter offspring replace the worse parent.
 
 \paragraph{Spatial penalty selection.}
-We test $P_1\in\{0.01,0.03,0.06\}$ with $P_2=4P_1$ or $12P_1$, in normalized cost units. The first calibration scene is the first lexicographic training ID. The second is the middle scene in the remaining ordered list from other families, using the upper middle when there are two. For KITTI, each scene forms its own group for this selection. M2 uses the training scenes of the all-M1 fit. The chosen pair minimizes the family-mean Bad3 on Middlebury or the pooled D1-all on KITTI for Full136. Ties select the earlier pair in ascending $P_1$ and then ascending $P_2$. TRW-S starts with zero messages and runs 40 iterations. The comparison-pair coordinates, dataset partitions, seeds, selection paths, calibration scenes and fitted penalties accompany the supplement in \texttt{reproduction/}.
+We test $P_1\in\{0.01,0.03,0.06\}$ with $P_2=4P_1$ or $12P_1$, in normalized cost units. We select the training scene with the lexicographically smallest identifier as the first calibration scene. The second is the middle scene in the remaining ordered list from other families, using the upper middle when there are two. For KITTI, each scene forms its own group for this selection. M2 uses the training scenes of the all-M1 fit. The chosen pair minimizes the family-mean Bad3 on Middlebury or the pooled D1-all on KITTI for Full136. Ties select the earlier pair in ascending $P_1$ and then ascending $P_2$. TRW-S starts with zero messages and runs 40 iterations. The comparison-pair coordinates, dataset partitions, seeds, selection paths, calibration scenes and fitted penalties accompany the supplement in \texttt{reproduction/}.
 
 \subsection{Evaluation protocols}
 Middlebury evaluation retains finite ground truth with a legal rounded reference disparity and complete comparison and aggregation support in both images. Errors are calculated against the unrounded ground-truth disparities. KITTI uses seven pixels of reflection padding before matching, restricts disparities to $d\le x$ in original coordinates, and crops the predictions to the original size. We use the official D1-all routine and the PNG encoding convention, including $1/256$ for predicted zero disparity. M1 averages scenes within each family and weights all 12 families equally. M2 weights all 13 scenes equally. KITTI pools outlier and valid-pixel counts over its 200 scenes.
@@ -46,12 +50,28 @@ For Random and GACT, we calculate standard deviations across dataset-level score
 \subsection{Sensitivity to sampling parameters and reference descriptor length}
 We vary one parameter at a time using the 28 alternatives in Table~\ref{tab:sensitivitysettings}. Dataset partitions, inference and evaluation support remain fixed. For each configuration, we recompute the affected reference descriptors, distant competitors, statistical moments and mixing weights. The 128 and 256 initial locations are prefixes of the default 512 draws. The sets of 1024 and 2048 locations extend the original sequence with draws from the remaining interior positions. The fixed-weight experiment shares the training observations and moments across weights.
 
-\input{tables/sensitivity_settings.tex}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Default settings and one-factor alternatives. Local weights are listed in increasing order of absolute offset before normalization.}\label{tab:sensitivitysettings}
+\begin{tabular}{@{}p{.24\linewidth}p{.28\linewidth}p{.43\linewidth}@{}}
+\toprule
+Parameter & Default setting & Alternative settings \\
+\midrule
+Initial locations per image & 512 & 128, 256, 1024, 2048 \\[3pt]
+Local disparity offsets & $\pm$(1, 2, 4) & $\pm$(1, 2, 3); $\pm$(1, 3, 6) \\[3pt]
+Local competition weights & (1, 0.8, 0.5) & (1, 1, 1); (1, 0.5, 0.25) \\[3pt]
+Distant disparity intervals & [9, 16], [17, 32], [33, 255] & [5, 16], [17, 32], [33, 255]\newline [13, 16], [17, 32], [33, 255]\newline [9, 12], [13, 24], [25, 255]\newline [9, 24], [25, 48], [49, 255] \\[3pt]
+Reference length & 64 & 16, 32, 48, 96, 136 \\[3pt]
+Mixing weight $\lambda$ & $F/(L+F)$ & $0,\,0.1,\,\ldots,\,1.0$ \\[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
 
 The effects of sampling parameters are concentrated at shorter descriptor lengths (Fig.~\ref{fig:sens_overview}). Across the 17 alternatives, the median absolute error change on the three datasets ranges from 0.072 to 0.300 percentage points at $K=16$, compared with 0.009 to 0.015 points at $K=96$. On M2 at $K=16$, increasing the number of initial locations from 1024 to 2048 changes Bad3 from 21.039\% to 21.091\%. The reference descriptor also affects the selected sequence through the distant competitors it identifies: increasing its length from 48 to 136 comparisons raises M2 Bad3 from 21.154\% to 21.595\% at the same final length of $K=16$.
 
 \begin{suppfigure}
-\includegraphics[width=\linewidth]{figures/sensitivity_overview.pdf}
+\includegraphics[width=\linewidth]{Figure_S01.pdf}
 \caption{Changes in Bad3 (M1, M2) and D1-all (KITTI) relative to the default configuration, in percentage points. From top to bottom, the five row groups vary the number of training locations, local offsets, local weights, distant intervals and reference length. Blue indicates lower error; red indicates higher error. All values share a zero-centered color scale without clipping.}\label{fig:sens_overview}
 \end{suppfigure}
 
@@ -61,15 +81,30 @@ To isolate the effect of the distant weight, we vary $\lambda$ while holding the
 The choice of mixing weight has the strongest effect on short descriptors. Local-only selection raises the error at all three displayed lengths on each dataset, most markedly at $K=16$. Distant-only selection improves on the training-derived mixture on M2 at $K=16$ and on KITTI at $K=16$ and 48, whereas it increases error on both datasets at $K=96$. Thus, the relative contributions of local and distant competition vary with descriptor length. Scores and paired differences for all 29 configurations accompany the supplement.
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/sensitivity_lambda.pdf}
+\includegraphics[width=\linewidth]{Figure_S02.pdf}
 \caption{Error change as a function of the fixed distant weight $\lambda$. M1 and M2 use Bad3, and KITTI uses D1-all. The horizontal line corresponds to the training-derived weight in main Eq.~\eqref{M-eq:mixingweight}.}\label{fig:sens_lambda}
 \end{figure}
 
 \FloatBarrier
 \section{Paired comparison with baseline methods}\label{sec:quantitative}
-Table~\ref{tab:baselinesci} complements main Table~\ref{M-tab:baselines48} by pairing each comparison on the same evaluation units. At $K=48$, Proposed has lower mean errors than Random, GACT and Center48 on all five metrics. On KITTI, all three paired intervals for D1-all exclude zero. On Middlebury, the intervals vary across baselines and metrics, with several including zero.
+Table~\ref{tab:baselinesci} reports paired error differences between each 48-bit baseline in Table~\ref{M-tab:baselines48} of the main text and Proposed, using the same evaluation units. At $K=48$, Proposed has lower mean errors than Random, GACT and Center48 on all five metrics. On KITTI, all three paired intervals for D1-all exclude zero. On Middlebury, the intervals vary across baselines and metrics, with several including zero.
 
-\input{tables/baselines_ci.tex}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Paired differences at $K=48$ (baseline minus Proposed). Positive values favor Proposed. Brackets give 95\% paired bootstrap confidence intervals.}\label{tab:baselinesci}
+\begin{tabular}{@{}llr@{\hspace{9pt}}r@{\hspace{9pt}}r@{}}
+\toprule
+Dataset & Metric & Random & GACT & Center48 \\
+\midrule
+M1 & Bad3 (pp) & \shortstack[r]{$+0.517$\\$[-0.397,\,+1.328]$} & \shortstack[r]{$+0.295$\\$[-0.382,\,+0.923]$} & \shortstack[r]{$+0.908$\\$[+0.328,\,+1.407]$} \\[2pt]
+M1 & EPE (px) & \shortstack[r]{$+0.608$\\$[-0.039,\,+1.156]$} & \shortstack[r]{$+0.451$\\$[+0.002,\,+0.841]$} & \shortstack[r]{$+0.847$\\$[+0.373,\,+1.293]$} \\[2pt]
+M2 & Bad3 (pp) & \shortstack[r]{$+0.835$\\$[+0.300,\,+1.333]$} & \shortstack[r]{$+0.405$\\$[-0.012,\,+0.791]$} & \shortstack[r]{$+0.935$\\$[+0.485,\,+1.445]$} \\[2pt]
+M2 & EPE (px) & \shortstack[r]{$+0.443$\\$[-0.213,\,+0.974]$} & \shortstack[r]{$+0.195$\\$[-0.236,\,+0.526]$} & \shortstack[r]{$+0.285$\\$[-0.296,\,+0.818]$} \\[2pt]
+KITTI & D1-all (pp) & \shortstack[r]{$+1.003$\\$[+0.955,\,+1.053]$} & \shortstack[r]{$+0.331$\\$[+0.304,\,+0.359]$} & \shortstack[r]{$+3.406$\\$[+3.232,\,+3.586]$} \\[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
 
 \FloatBarrier
 \section{Formulations of alternative selection criteria}\label{sec:criteria}
@@ -120,46 +155,74 @@ with lexicographic ordering to select the smaller disparity at equal cost. Both 
 \FloatBarrier
 \section{Additional experimental results}
 \subsection{Scene-wise analysis}\label{sec:lengthdetails}
-The benefit of incorporating cross-covariances extends across all 12 M1 scene families at both $K=64$ and $K=96$ (Fig.~\ref{fig:family}), although the magnitude of the Bad3 reduction varies across families.
+Incorporating cross-covariances reduces Bad3 in all 12 M1 scene families at both $K=64$ and $K=96$ (Fig.~\ref{fig:family}).
 
 \begin{suppfigure}
-\includegraphics[width=\linewidth]{figures/m1_covariance_family.pdf}
+\includegraphics[width=\linewidth]{Figure_S03.pdf}
 \caption{Bad3 reduction from incorporating cross-covariances in the 12 M1 scene families, ordered by the reduction at $K=64$. Each pair of markers shows the two measured lengths. Positive values favor Proposed.}\label{fig:family}
 \end{suppfigure}
 
-For scene $s$, let $E_s(K)$ be its error along the fixed selection path and $w_s$ its dataset aggregation weight. We compare $\min_{K\in\mathcal K}\sum_s w_s E_s(K)$ for the seven measured lengths and for $\mathcal K=\{1,\ldots,136\}$. The weights are family-equal with equal weights within each family on M1, scene-equal on M2, and proportional to valid-pixel counts on KITTI. Expanding the common-length grid reduces error by 0.046, 0.044 and 0.021 percentage points on M1, M2 and KITTI, respectively. The retrospective per-scene minimum $\sum_s w_s\min_K E_s(K)$ reduces the error by a further 0.685, 0.377 and 0.089 points. These retrospective minima quantify the potential benefit of adapting descriptor length to individual scenes; they are calculated using the evaluation ground truth.
+For scene $s$, let $E_s(K)$ be its error along the fixed selection path and $w_s$ its dataset aggregation weight. We compare $\min_{K\in\mathcal K}\sum_s w_s E_s(K)$ for the seven measured lengths and for $\mathcal K=\{1,\ldots,136\}$. The weights are family-equal with equal weights within each family on M1, scene-equal on M2, and proportional to valid-pixel counts on KITTI. Expanding the common-length grid reduces error by 0.046, 0.044 and 0.021 percentage points on M1, M2 and KITTI, respectively. Allowing a separate length for each scene lowers the retrospective minimum to $\sum_s w_s\min_K E_s(K)$, a further decrease of 0.685, 0.377 and 0.089 percentage points, respectively. Both comparisons use the evaluation ground truth to select lengths.
 
 \subsection{Effect of spatial regularization}\label{sec:backendstats}
 Table~\ref{tab:errortransfer} traces how the two selectors change the inlier status of the same pixels when WTA is replaced by SGM or TRW-S. We summarize the transitions over $K=8$--96 using the length weighting in main Section~\ref{M-sec:criteriaresults}.
 
-\input{tables/error_transfer.tex}
+\begin{table}[!htbp]
+\centering\small
+\caption{Changes in matching outcomes from WTA to spatial estimation. Net error reductions are in percentage points. Entries summarize the seven lengths using the weights of main Section~\ref{M-sec:criteriaresults}. Among pixels classified as inliers only with Proposed under WTA (Bad3 or D1-all), Shared denotes inliers with both selectors after spatial estimation, and Reversed denotes inliers only with Diagonal covariance.}\label{tab:errortransfer}
+\begin{tabular}{llrrrr}\toprule
+Dataset & Estimator & \shortstack[r]{Proposed\\reduction} & \shortstack[r]{Diagonal covariance\\reduction} & Shared (\%) & Reversed (\%)\\\midrule
+M1 & SGM & 6.021 & 6.734 & 79.6 & 0.7\\
+M1 & TRW-S & 5.786 & 6.477 & 77.1 & 1.4\\
+M2 & SGM & 6.272 & 6.803 & 83.8 & 0.6\\
+M2 & TRW-S & 6.855 & 7.651 & 81.7 & 1.3\\
+KITTI & SGM & 7.497 & 9.131 & 90.9 & 0.4\\
+KITTI & TRW-S & 8.584 & 10.448 & 91.5 & 0.8\\
+\bottomrule\end{tabular}
+\end{table}
 
 \subsection{Matching cost curves at three Playroom pixels}
-The cost profiles at three selected Playroom pixels illustrate how comparison selection changes the relative costs of competing disparities (Fig.~\ref{fig:realpixel}). At $p_1$, incorporating cross-covariances during selection changes the relative depths of two cost basins. The cost for Proposed attains its minimum at disparity 13, near the ground truth, whereas Diagonal covariance favors disparity 26. At $p_2$, both selectors use full covariance, and hard mining shifts the minimum from disparity 8 with Uniform sampling to disparity 16 with Proposed, closer to the ground truth of 14.4. Here, changing the sampling of distant competitors during training alters the ordering of two nearby disparity candidates. At $p_3$, Uniform sampling selects disparity 20, close to the ground truth of 22.3, while Proposed and Diagonal covariance both select disparity 171. These examples show that selecting different comparisons can favor either a near-reference minimum or an erroneous distant minimum, depending on the cost profile at the pixel. Fig.~\ref{fig:pixelfull} shows the full disparity range for $p_1$ and $p_2$.
+The cost profiles at three selected Playroom pixels illustrate how comparison selection changes the relative costs of competing disparities (Fig.~\ref{fig:realpixel}). At $p_1$, incorporating cross-covariances during selection changes the relative depths of two cost basins. The cost for Proposed attains its minimum at disparity 13, near the ground truth, whereas Diagonal covariance favors disparity 26. At $p_2$, both selectors use full covariance, and hard mining shifts the minimum from disparity 8 with Uniform sampling to disparity 16 with Proposed, closer to the ground truth of 14.4. At $p_3$, Uniform sampling selects disparity 20, close to the ground truth of 22.3, while Proposed and Diagonal covariance both select disparity 171. These examples show that selecting different comparisons can favor either a near-reference minimum or an erroneous distant minimum, depending on the cost profile at the pixel. Fig.~\ref{fig:pixelfull} shows the full disparity range for $p_1$ and $p_2$.
 \begin{suppfigure}
-\includegraphics[width=\linewidth]{figures/playroom_pixel_costs.pdf}
+\includegraphics[width=\linewidth]{Figure_S04.pdf}
 \caption{Matching costs at three Playroom pixels. The aggregated Hamming cost is divided by $81K$ with $K=64$. Markers and labels give the minimizing disparities over the full legal range. Dashed vertical lines give ground truth. Panels (a) and (b) display disparities 0--40, and panel (c) displays the full legal range.}\label{fig:realpixel}
 \end{suppfigure}
 The full-range cost profiles in Fig.~\ref{fig:pixelfull} extend the cost profiles in Fig.~\ref{fig:realpixel}(a,b). The marked minima are taken over the full legal disparity range. The shaded intervals correspond to the disparity range shown in Fig.~\ref{fig:realpixel}.
 \begin{suppfigure}
-\includegraphics[width=.94\linewidth]{figures/pixel_full_context.pdf}
+\includegraphics[width=.94\linewidth]{Figure_S05.pdf}
 \caption{Full-range cost curves at $p_1$ and $p_2$. Gray shading indicates disparities 0--40. Markers identify the selected minima and dotted lines mark ground truth. Costs are divided by $81K$ at $K=64$.}\label{fig:pixelfull}
 \end{suppfigure}
 \FloatBarrier
 
 \section{Candidate-set sampling sensitivity}\label{sec:candidatesampling}
 \subsection{Experimental protocol}
-We assessed sensitivity to candidate-set composition by retaining the original 136-comparison set and evaluating four additional random draws of 136 unordered pairs from the 1,176 pairs in the $7\times7$ window. Each of the five sets was evaluated under WTA on M1, M2 and KITTI using Proposed, Diagonal covariance, the corresponding Full136 descriptor, and Random at $K=8,16,24,32,48,64,96$. The selection procedure was rerun for each candidate set, while dataset partitions, fold assignments, evaluation support, aggregation rules and the remaining matching settings were held fixed. Random denotes the mean over 20 permutations (seeds 101--120). For each baseline $B$, the paired decrease is $E_B(K)-E_{\mathrm{Proposed}}(K)$, calculated within the same candidate set; positive values favor Proposed. The candidate-set SHA-256 fingerprints are recorded in the accompanying machine-readable data.
+We assessed sensitivity to candidate-set composition by retaining the original 136-comparison set and evaluating four additional random draws of 136 unordered pairs from the 1,176 pairs in the $7\times7$ window. For each candidate set, we evaluated Proposed, Diagonal covariance and Random at $K=8,16,24,32,48,64,96$ under WTA on M1, M2 and KITTI. The corresponding Full136 descriptor served as a fixed reference at all seven lengths. The selection procedure was rerun for each candidate set, while dataset partitions, fold assignments, evaluation support, aggregation rules and the remaining matching settings were held fixed. Random denotes the mean over 20 permutations (seeds 101--120). For each baseline $B$, the paired decrease is $E_B(K)-E_{\mathrm{Proposed}}(K)$, calculated within the same candidate set. For Full136, $E_B(K)=E_{\mathrm{Full136}}$ for every $K$. Positive values favor Proposed. The candidate-set SHA-256 fingerprints are recorded in the accompanying machine-readable data.
 
 \subsection{Results}
-Table~\ref{tab:candidate_set_consistency} reports the number of candidate sets in which Proposed improves on the corresponding Full136 descriptor. At $K=24$--$96$, the improvement occurs in all five sets for each of the five dataset--metric pairs. At $K=16$, the result is less uniform: the improvement occurs in five sets for M1 EPE, M2 Bad3 and KITTI D1-all, in two sets for M1 Bad3, and in four sets for M2 EPE. At $K=8$, no metric shows a consistent improvement across the five sets. Thus, the advantage over Full136 is reproducible across candidate-set draws at intermediate and longer descriptor lengths, but not at the shortest tested length.
+Across the five candidate sets and five dataset--metric pairs (Table~\ref{tab:candidate_set_consistency}), Proposed yields lower errors than the corresponding Full136 descriptor in 4 of 25 cases at $K=8$, 21 of 25 at $K=16$ and all 25 at each tested length from 24 to 96 bits.
 
 Proposed also achieves lower errors than Diagonal covariance and the 20-permutation Random mean in all 35 metric--length combinations within each of the five candidate sets. Figure~\ref{fig:candidate_set_error_decrease} summarizes the paired decreases across sets. The spread across draws describes sensitivity to candidate-set composition.
 
-\input{tables/candidate_set_consistency.tex}
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Number of candidate sets (out of five) in which Proposed has lower error than the corresponding Full136 descriptor.}
+\label{tab:candidate_set_consistency}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Metric & $K=8$ & $K=16$ & $K=24$ & $K=32$ & $K=48$ & $K=64$ & $K=96$ \\
+\midrule
+M1 & Bad3 & 0/5 & 2/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 \\
+M1 & EPE & 2/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 \\
+M2 & Bad3 & 1/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 \\
+M2 & EPE & 1/5 & 4/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 \\
+KITTI & D1-all & 0/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 & 5/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{suppfigure}
-\includegraphics[width=\linewidth]{figures/candidate_set_error_decrease.pdf}
+\includegraphics[width=\linewidth]{Figure_S06.pdf}
 \caption{Mean paired error decrease across the five candidate sets (the original set and four additional random draws). For each baseline, the decrease is its error minus the Proposed error within the same candidate set. Full136 denotes the complete 136-comparison descriptor corresponding to that set; Random is averaged over 20 permutations. M1 and M2 report Bad3 and EPE, while KITTI reports D1-all. Shading indicates $\pm1$ standard deviation across candidate sets. Positive values favor Proposed.}\label{fig:candidate_set_error_decrease}
 \end{suppfigure}
 \FloatBarrier

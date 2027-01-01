@@ -6,7 +6,7 @@ Research code and reproducibility materials for the accompanying manuscript and 
 
 | Directory | Contents |
 | --- | --- |
-| [paper](paper/) | Manuscript (30 pages), supplement (9 pages), and LaTeX sources |
+| [paper](paper/) | [Manuscript](paper/census_manuscript.pdf) (29 pages), [supplement](paper/census_supplement.pdf) (9 pages), and LaTeX sources |
 | [experiments](experiments/) | Census comparison selection, stereo matching, study-specific implementations and tests |
 | [configs](configs/) | Candidate pairs, random seeds, hyperparameters, training and evaluation partitions |
 | [results](results/) | Scene-level measurements, training statistics, frozen selection paths, and figure inputs |
@@ -29,7 +29,17 @@ python verify_release.py
 python figures/reproduce.py --output runs/figures
 ```
 
-The figure command rebuilds the 20 statistical figures with the archived results. Install Arial from a licensed system font installation for the same typesetting as the manuscript. After [preparing the datasets](docs/reproduction.md), supply `--config runs/local.frozen.json` to rebuild all 23 referenced figures, including the three qualitative panels. These use archived disparity predictions and the downloaded benchmark images and ground truth.
+Install Arial before plotting. The default command renders all 12 main figures and five supplementary figures using the archived inputs. Figure S4 also needs the official Middlebury quarter-resolution left image of Playroom. To render all 18 figures, use a fresh output folder and provide that image or the [prepared dataset configuration](docs/reproduction.md).
+
+~~~bash
+python figures/reproduce.py --output runs/all_figures --playroom /path/to/trainingQ/Playroom/im0.png
+# Alternatively
+python figures/reproduce.py --output runs/config_figures --config runs/local.frozen.json
+~~~
+
+The input image is checked against the recorded SHA-256 digest. The plotted data and PDF filenames match the [LaTeX sources](paper/source/). Figures 3–12 and S1–S6 are also exported as SVG and 600 dpi PNG.
+
+Run `bash paper/build.sh` with Tectonic on PATH to compile both documents from the included figures.
 
 ## Experiments
 

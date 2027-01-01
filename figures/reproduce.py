@@ -1,94 +1,103 @@
-"""Rebuild the current paper figures from archived statistics and verified inputs."""
+"""Render the current manuscript figures in an isolated workspace."""
 
 import argparse
+import csv
+import hashlib
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
-import re
 
+import numpy as np
+from PIL import Image
 import pymupdf
 
-from visual_inputs import prepare_visual_inputs
-from scripts.redraw_all_arial import normalize_pdf
+ROOT = Path(__file__).resolve().parents[1]
 
 
-SCRIPTS = (
-    "plot_main_results.py",
-    "plot_supplement_results.py",
-    "plot_paired_intervals.py",
-    "plot_candidate_set_sensitivity.py",
-    "plot_special.py",
-)
+def playroom(path):
+    with (ROOT / "configs/dataset_inputs.csv").open(encoding="utf-8-sig") as stream:
+        row = next(
+            r
+            for r in csv.DictReader(stream)
+            if r["dataset"] == "M1" and r["scene"] == "Playroom"
+        )
+    if hashlib.sha256(path.read_bytes()).hexdigest() != row["left_sha256"]:
+        raise ValueError("Expected the official Middlebury trainingQ/Playroom/im0.png")
+    with Image.open(path) as image:
+        return np.asarray(image.convert("RGB"))
 
 
 def main():
-    root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=root / "figures" / "generated")
-    parser.add_argument("--config", type=Path, help="Local frozen configuration for the three qualitative figures")
+    parser.add_argument("--output", type=Path, default=ROOT / "figures/generated")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument(
+        "--playroom",
+        type=Path,
+        help="Middlebury trainingQ/Playroom/im0.png for Figure S4",
+    )
+    inputs.add_argument(
+        "--config", type=Path, help="Local dataset configuration for Figure S4"
+    )
     args = parser.parse_args()
-    output = args.output.resolve()
-
-    results = root / "results"
-    references = root / "paper/source/figures"
-    active = set()
-    for name in ("main.tex", "supplement.tex"):
-        source = (references.parent / name).read_text(encoding="utf-8")
-        active.update(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{figures/([^}]+\.pdf)\}", source))
-    qualitative = {"qualitative_m1.pdf", "qualitative_kitti.pdf", "playroom_pixel_costs.pdf"}
-    expected = active if args.config else active - qualitative
-    if output.exists() and any(output.iterdir()):
+    out = args.output.resolve()
+    if out.exists() and any(out.iterdir()):
         parser.error("Choose an empty output directory")
-    with tempfile.TemporaryDirectory(prefix="census_figures_") as temporary:
-        work = Path(temporary)
-        # The original figure environment uses ASCII minus signs for numeric ticks.
-        # The selected-panel script explicitly sets its own symbol conventions.
-        matplotlib_rc = work / "matplotlibrc"
-        matplotlib_rc.write_text("axes.unicode_minus: False\n", encoding="utf-8")
-        env = dict(
-            os.environ,
-            MPLBACKEND="Agg",
-            MPLCONFIGDIR=str(work / "matplotlib-cache"),
-            MATPLOTLIBRC=str(matplotlib_rc),
+    image = args.playroom
+    if args.config:
+        sys.path.insert(0, str(ROOT / "experiments"))
+        from paper_unified import protocol
+
+        cfg = protocol.read_json(args.config)
+        protocol.check_config(cfg)
+        data = cfg["datasets"]["M1"]
+        image = Path(
+            protocol.resolve(
+                data, next(s for s in data["scenes"] if s["id"] == "Playroom"), "left"
+            )
         )
+    with tempfile.TemporaryDirectory(prefix="census_plots_") as temp:
+        work = Path(temp)
+        results = ROOT / "results"
         shutil.copytree(results / "paper_tables", work / "data")
         shutil.copytree(results / "margin_statistics", work / "evidence")
-        candidate_data = work / "data" / "candidate_set_sampling"
-        candidate_data.mkdir()
         shutil.copyfile(
-            results / "candidate_sets" / "paired_decrease_by_set.csv",
-            candidate_data / "paired_decrease_by_candidate.csv",
+            results / "candidate_sets/paired_decrease_by_set.csv",
+            work / "data/paired_decrease_by_candidate.csv",
         )
-        built = work / "source" / "figures"
-        built.mkdir(parents=True)
-        if args.config:
-            prepare_visual_inputs(args.config, work / "data")
-        shutil.copyfile(root / "figures/scripts/figure_style.py", work / "figure_style.py")
-
-        for name in SCRIPTS:
-            script = work / name
-            shutil.copyfile(root / "figures" / "scripts" / name, script)
-            flags = ["--statistics-only"] if name == "plot_special.py" and not args.config else []
-            subprocess.run([sys.executable, str(script), *flags], cwd=work, env=env, check=True)
-
+        shutil.copyfile(
+            results / "visual_cases/visual_cases.json", work / "data/visual_cases.json"
+        )
+        if image:
+            np.savez_compressed(work / "data/Playroom_rgb.npz", rgb=playroom(image))
+        scripts = ROOT / "figures/scripts"
+        targets = ["patterns", "framework", "draw_main", "draw_supplement"]
+        for name in targets + ["trajectory", "figure_style", "rcvd_style"]:
+            shutil.copyfile(scripts / (name + ".py"), work / (name + ".py"))
+        env = dict(os.environ, MPLBACKEND="Agg", MPLCONFIGDIR=str(work / "cache"))
+        for name in targets:
+            subprocess.run(
+                [sys.executable, work / (name + ".py")], cwd=work, env=env, check=True
+            )
+        built = work / "figures"
+        expected = {p.name for p in (ROOT / "paper/source").glob("Figure_*.pdf")}
+        if not image:
+            expected.remove("Figure_S04.pdf")
         if {p.name for p in built.glob("*.pdf")} != expected:
-            raise ValueError(f"Generated figures differ from the current manuscript: {sorted(expected)}")
-        output.mkdir(parents=True, exist_ok=True)
+            raise ValueError("Unexpected figure list")
         for name in sorted(expected):
-            destination = output / name
-            normalize_pdf(built / name, references / name, destination)
-            with pymupdf.open(destination) as doc:
-                fonts = doc[0].get_fonts(full=True)
-                if not fonts or any("Arial" not in font[3] for font in fonts):
-                    raise ValueError(f"Unexpected font in {name}")
-                doc[0].get_pixmap(dpi=600, alpha=False).save(destination.with_suffix(".png"))
-            svg = (built / name).with_suffix(".svg")
-            if svg.exists():
-                shutil.copyfile(svg, destination.with_suffix(".svg"))
-        print(f"Wrote {len(expected)} PDF figures to {output}")
+            with pymupdf.open(built / name) as d:
+                if not d[0].get_fonts() or any(
+                    "Arial" not in x[3] for x in d[0].get_fonts()
+                ):
+                    raise ValueError(f"Check fonts in {name}")
+        shutil.copytree(built, out, dirs_exist_ok=True)
+        print(f"Wrote {len(expected)} PDFs to {out}")
+        if not image:
+            print("To include S4, pass --playroom or --config.")
 
 
 if __name__ == "__main__":
