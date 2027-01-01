@@ -107,7 +107,7 @@ A zero offset corresponds to the center pixel. Figure~\ref{fig:comparison_patter
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{Figure_01.pdf}
-\caption{Census comparison patterns on a $7\times7$ support. Panels (a)--(d) illustrate conventional, sparse, center-symmetric and generalized comparisons. Panel (e) shows the first 16 selected comparisons of the M2 descriptor sequence described in Section~\ref{sec:protocol}.}\label{fig:comparison_patterns}
+\caption{Census comparison patterns on a $7\times7$ support. Panels (a)--(d) illustrate conventional, sparse, center-symmetric and generalized comparisons. Panel (e) shows the first 16 selected comparisons of the M2 descriptor sequence described in Section~\ref{sec:protocol}. We used Codex (OpenAI, CLI version 0.179.0) to help write the code for this figure.}\label{fig:comparison_patterns}
 \end{figure}
 
 For a selected subset $S\subseteq\mathcal E$, the matching cost at pixel $p$ and disparity $d$ is given by the Hamming distance
@@ -281,7 +281,7 @@ A descriptor of length $K$ is formed from the first $K$ comparisons in this sequ
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{Figure_02.pdf}
-\caption{Covariance-aware comparison selection. The reference descriptor is fitted using local competitors and scored against both local and mined distant competitors to set the mixture weight. The resulting ordered sequence is fixed for inference.}\label{fig:pipeline}
+\caption{Covariance-aware comparison selection. The reference descriptor is fitted using local competitors and scored against both local and mined distant competitors to set the mixture weight. The resulting ordered sequence is fixed for inference. We used Codex (OpenAI, CLI version 0.179.0) to help write the code for this figure.}\label{fig:pipeline}
 \end{figure}
 The two passes in Fig.~\ref{fig:pipeline} serve different purposes. The first supplies the reference descriptor for identifying distant competitors and estimating the mixture weight. The second orders the comparisons using these fixed training statistics. At inference, the chosen prefix defines an ordinary Census descriptor with equal weight for every bit in the Hamming distance.
 
@@ -303,6 +303,9 @@ For each training pair, we uniformly draw 512 interior locations (training ancho
 Random generates 20 uniformly random permutations of the candidate comparisons and uses their prefixes to construct descriptors of different lengths. GACT adapts the genetic search in~\cite{ahlberg2019,ahlberg2021} to the shared candidate set, training anchors and WTA framework; we average five runs per split and length. Center48 uses all 48 center-to-neighbor comparisons of a conventional $7\times7$ Census descriptor. Full136 uses the entire shared candidate set. Implementation details are given in Supplementary Section~\ref{S-sec:implementation}.
 
 We evaluate Proposed, Random and GACT at $K=8,16,24,32,48,64,96$, and Proposed additionally at every prefix from $K=1$ to 136. Shading for Random and GACT denotes the standard deviation of dataset scores across runs. Pointwise 95\% paired bootstrap intervals use 10,000 resamples of M1 families or M2 and KITTI scenes, conditional on the fitted subsets. The supplement gives aggregation and resampling details.
+
+\paragraph{Data visualization}
+We plotted the archived measurements and training statistics with Matplotlib 3.8.3. We used Codex (OpenAI, CLI version 0.179.0) to help write the plotting scripts available in the project repository.
 
 \subsection{Comparison of selection criteria}\label{sec:criteriaresults}
 We first ask whether the benefit of modeling joint statistics extends to a second loss function. The two pairwise hinge criteria in Section~\ref{sec:criterion} allow this comparison. One averages the observed losses, and the other bounds their expectation using the margin mean and variance. To compare the resulting descriptors over the full range in Fig.~\ref{fig:objective_curves}, we integrate Bad3 or D1-all by the trapezoidal rule over the seven lengths from 8 to 96 bits and divide by the interval width.
